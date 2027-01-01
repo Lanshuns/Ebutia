@@ -86,9 +86,6 @@ const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvet
 const WIDTH = 760;
 const HEIGHT = 244;
 
-const FEWEST_USERS_SHOWN = 100;
-const showsUsers = (stats) => parseInt((stats?.users ?? '0').replace(/,/g, ''), 10) >= FEWEST_USERS_SHOWN;
-
 const renderCard = (store, themeName, stats) => {
   const theme = THEMES[themeName];
   const copy = STORES[store];
@@ -100,7 +97,7 @@ const renderCard = (store, themeName, stats) => {
 
   const columns = [
     { value: stats ? `v${stats.version}` : '-', label: 'version' },
-    showsUsers(stats) ? { value: stats.users, label: 'users' } : { value: 'Free', label: 'price' },
+    { value: stats && stats.users !== '0' ? stats.users : '-', label: 'users' },
     { value: stats?.rating ? `★ ${stats.rating}` : '-', label: 'rating' }
   ];
   const columnX = [96, 228, 352];

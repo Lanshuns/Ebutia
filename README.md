@@ -1,7 +1,7 @@
 <h1><picture>
-  <source media="(max-width: 767px)" srcset="assets/images/logo-small.png 3x">
-  <source media="(min-width: 1280px)" srcset="assets/images/logo-wide.png 2x">
-  <source media="(min-width: 768px)" srcset="assets/images/logo-256.png 2x">
+  <source media="(max-width: 767px)" srcset="assets/images/logo-small.png 2x">
+  <source media="(min-width: 1280px)" srcset="assets/images/logo-wide.png 1.5x">
+  <source media="(min-width: 768px)" srcset="assets/images/logo-256.png 1.5x">
   <img src="public/icons/ebutia-128.png" alt="Ebutia logo" align="left">
 </picture>Ebutia</h1>
 
