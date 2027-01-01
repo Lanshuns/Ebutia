@@ -1,14 +1,13 @@
-<h1><picture>
-  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-small.png 3x">
-  <source media="(min-width: 1280px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-wide.png 2x">
-  <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-256.png 2x">
-  <img src="https://raw.githubusercontent.com/Lanshuns/ebutia/main/public/icons/ebutia-128.png" alt="Ebutia logo" align="left">
-</picture>Ebutia</h1>
+<p align="center">
+  <img src="assets/images/logo-256.png" alt="Ebutia logo" width="96">
+</p>
 
-<p>Everything about a <b>YouTube</b> video, in one place.<br>
-Summary, chapters, transcript and answers, beside the video or before you open it.</p>
+<h1 align="center">Ebutia</h1>
 
-<br clear="left">
+<p align="center">
+  Everything about a <b>YouTube</b> video, in one place.<br>
+  Summary, chapters, transcript and answers, beside the video or before you open it.
+</p>
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm"><picture>
@@ -22,33 +21,40 @@ Summary, chapters, transcript and answers, beside the video or before you open i
 </p>
 
 <p align="center">
-<a href="#why-ebutia">Why&nbsp;Ebutia?</a>&nbsp;&nbsp;&bull;&nbsp; <a href="#features">Features</a>&nbsp;&nbsp;&bull;&nbsp; <a href="#privacy">Privacy</a>&nbsp;&nbsp;&bull;&nbsp; <a href="#install-manually">Install</a>&nbsp;&nbsp;&bull;&nbsp; <a href="#development">Development</a>&nbsp;&nbsp;&bull;&nbsp; <a href="#support-the-project">Support</a>
+  <img src="assets/banner.webp" alt="Ebutia: a video summarized from its thumbnail on YouTube" width="720">
 </p>
+
+## What is Ebutia?
+
+Ebutia is a browser extension that tells you what a YouTube video says. Press its icon on any thumbnail and read a short overview before you open the video. On the video's page, one panel beside the player holds the summary, the chapters, the transcript and your questions.
+
+It is free, needs no account and no API key, and works in Chrome and Firefox, in English and Arabic.
+
+## What you can do
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/banner.webp" alt="Ebutia: a video summarized from its thumbnail on YouTube" width="720">
+  <img src="assets/listing/screenshot-1-thumbnail.png" alt="A video summarized from its thumbnail" width="32%">
+  <img src="assets/listing/screenshot-4-one-place.png" alt="Summary, chapters and transcript in one panel" width="32%">
+  <img src="assets/listing/screenshot-3-ask.png" alt="A question about the video, answered in the panel" width="32%">
 </p>
 
-# Why Ebutia?
+- **Decide before you watch:** a short overview from any thumbnail, on the home feed, in search or on a channel page
+- **Read instead of scrubbing:** every point in the summary has its minute, and pressing it jumps there
+- **Ask the video:** follow-up questions in the language you ask in, or what viewers say in the comments
+- **Find the part you need:** chapters for videos that have none, and a transcript you can search and copy
+- **Set it once per channel:** a prompt or a language that applies to every video from that channel
+- **Keep what you read:** summaries and questions are saved on your device, searchable, and exported as Markdown
+- **Take it further:** continue the conversation in Gemini, ChatGPT, Claude, Grok, Perplexity or Mistral
 
-YouTube already has an AI that can summarize a video and answer questions about it, but it sits behind a button on each watch page. The chapters are in one list, the transcript in another, and none of it helps you decide what to open.
+## How it works
 
-Ebutia puts all of it in one panel. Press its icon on any thumbnail and read what the video says before you open it. On the video's page, the summary, chapters, transcript and your questions stay beside the player. It uses YouTube's own AI through the session you are already signed in to, and Gemini, without an account, when YouTube has nothing for a video. There is no API key and no Ebutia account.
+YouTube already has an AI that can summarize a video and answer questions about it. Ebutia asks that same AI, through the YouTube session you are already signed in to, and shows the answer in its own panel.
 
-# Features
-- **Summaries from any thumbnail:** on the home feed, in search or on a channel page, without opening the video
-- **One panel for the whole video:** summary, chapters, transcript and questions, beside the player
-- **Every point has its minute:** press it to jump there
-- **Ask anything:** follow-up questions, in the language you ask in, or what viewers say in the comments
-- **Chapters for videos that have none:** made by YouTube's AI, or by Gemini
-- **Rules per channel:** a prompt or a language that applies to every video from a channel
-- **Works when YouTube's AI doesn't:** Gemini takes over in the background, with no account and no extra tab
-- **Continue anywhere:** take the conversation to Gemini, ChatGPT, Claude, Grok, Perplexity or Mistral
-- **Saved on your device:** searchable summaries with your questions, exported as Markdown
-- **English and Arabic**, light and dark
-- **And more on the way**
+When YouTube has nothing for a video, Gemini writes the summary instead. It runs in the background, with no Gemini account and no extra tab, and Ebutia asks before using it unless you choose otherwise.
 
-# Privacy
+Ebutia has no server of its own, so there is nothing between you and those two services.
+
+## Privacy
 - Talks to YouTube, to the chatbot that answers you, and to ebutia.com only for its own pages and the reports you send
 - Your summaries and settings stay on your device, with no account, analytics or tracking
 - Reads your YouTube session only to sign requests to YouTube, and never stores it
@@ -56,12 +62,15 @@ Ebutia puts all of it in one panel. Press its icon on any thumbnail and read wha
 
 Read the full [privacy policy](PRIVACY.md) for what is stored and why each permission is needed.
 
-# Install manually
+## Install
 
-Every [release](https://github.com/Lanshuns/ebutia/releases) on GitHub includes both builds, if you'd rather not use a store or need a specific version.
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ebutia/). The store version updates itself.
+
+<details>
+<summary>Install without a store</summary>
 
 **Chrome, Edge, Brave and other Chromium browsers**
-1. Download `chrome-vX.Y.Z.zip` from the release and unzip it
+1. Download `chrome-vX.Y.Z.zip` from the latest [release](https://github.com/Lanshuns/ebutia/releases) and unzip it
 2. Open your extensions page (`chrome://extensions`, or `edge://extensions` in Edge) and turn on **Developer mode**
 3. Click **Load unpacked** and pick the unzipped folder
 
@@ -72,7 +81,9 @@ A build loaded this way doesn't update itself, so check Releases for new version
 2. Open `about:addons`, click the gear icon and choose **Install Add-on From File...**
 3. Pick the downloaded file
 
-# Development
+</details>
+
+## Build it yourself
 
 Requires Node.js 22.18 or newer.
 
@@ -91,12 +102,12 @@ Load `dist_chrome/` with "Load unpacked" in `chrome://extensions/`, or load `dis
 
 Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
-# Support the project
+## Support the project
 
 - **Star the repository** on GitHub, it helps others discover the project
 - **Leave a review** on the [Chrome Web Store](https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm/reviews) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ebutia/reviews/), it makes a big difference
 
-# License
+## License
 
 Ebutia is licensed under the [GNU General Public License v3.0](LICENSE).
 
