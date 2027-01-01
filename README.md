@@ -106,6 +106,7 @@ Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 - **Star the repository** on GitHub, it helps others discover the project
 - **Leave a review** on the [Chrome Web Store](https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm/reviews) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ebutia/reviews/), it makes a big difference
+- **Take part:** report a bug, suggest an idea or open a pull request, every contribution moves the project forward. Start with [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## License
 
