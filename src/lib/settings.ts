@@ -1,5 +1,5 @@
 import type { Settings, Theme } from '../types';
-import { fromLegacySettings, type LegacySettings } from './legacySettings';
+import { fromLegacySettings, type LegacySettings } from './legacySettings.ts';
 
 const SETTINGS_KEY = 'ebutiaOptions';
 const LEGACY_KEY = 'ebutiaSettings';
@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ifUnavailable: 'ask',
   language: '',
   rules: [],
+  detail: 'standard',
   customPrompt: '',
   thumbnailButton: true,
   playerButton: true,
@@ -32,7 +33,8 @@ export const DEFAULT_SETTINGS: Settings = {
 };
 
 function withDefaults(stored: Partial<Settings> = {}): Settings {
-  const settings = { ...DEFAULT_SETTINGS, ...stored };
+  const detail = stored.detail ?? (stored.customPrompt ? 'custom' : DEFAULT_SETTINGS.detail);
+  const settings = { ...DEFAULT_SETTINGS, ...stored, detail };
   return { ...settings, startAfter: Math.min(settings.startAfter, LONGEST_WAIT) };
 }
 

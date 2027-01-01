@@ -1,18 +1,25 @@
-import type { ChannelRule, Settings } from '../types';
+import type { ChannelRule, Detail, Settings } from '../types';
 import { CHAPTERS_QUESTION } from './chapterText.ts';
 
 export const SAME_AS_VIDEO = 'Same as transcript';
 
 const SUMMARY = 'Summarize this video. Write one sentence with its main point, then 4 to 7 key points as a bulleted list, in the order they appear in the video. End each point with the time it starts, like (3:42).';
+const BRIEF = 'Summarize this video briefly. Write one sentence with its main point, then its 3 most important points as a bulleted list, one short sentence each, in the order they appear in the video. End each point with the time it starts, like (3:42).';
+const DETAILED = 'Summarize this video in detail. Write one sentence with its main point, then 8 to 12 key points as a bulleted list, in the order they appear in the video. Give each point two or three sentences with the facts, numbers and examples the video gives. End each point with the time it starts, like (3:42).';
 const OVERVIEW = 'Summarize this video for someone who has not opened it. Write one sentence with its main point, then 2 to 4 short paragraphs that explain what it says and concludes, so the reader gets the details without watching. No bullets or headings. Where it helps, put the time a part starts inside the sentence, like (3:42).';
 const VIEWERS = 'After that, add a heading for what viewers say, then 2 or 3 short bullets from the top comments: what most agree on, then what they question or add. Leave times out of these bullets.';
 const NO_SPEECH = 'This video has no spoken transcript. Work out what it most likely covers from its title, description and comments, say clearly that the summary is inferred from them, and leave out the times.';
 const ANSWER_MARK = '▸';
 const ANSWER_FORMAT = `Reply with the answer only, in full sentences, and begin it with the symbol ${ANSWER_MARK}`;
 const SURELY_AN_ANSWER = 200;
+const PROMPTS: Record<Detail, string> = { brief: BRIEF, standard: SUMMARY, detailed: DETAILED, custom: SUMMARY };
 
 export function isDefaultPrompt(prompt: string): boolean {
-  return prompt === SUMMARY || prompt === OVERVIEW;
+  return prompt === OVERVIEW || Object.values(PROMPTS).includes(prompt);
+}
+
+export function isBriefPrompt(prompt: string): boolean {
+  return prompt === BRIEF;
 }
 
 export function withViewersNote(prompt: string): string {
@@ -42,7 +49,8 @@ export interface SummaryRequest {
 
 export function summaryRequest(settings: Settings, rule: ChannelRule | undefined, youtubeLanguage: string, isVideoOpen: boolean): SummaryRequest {
   const language = rule?.language || settings.language || youtubeLanguage;
-  const prompt = rule?.prompt.trim() || settings.customPrompt.trim() || (isVideoOpen ? SUMMARY : OVERVIEW);
+  const ownPrompt = settings.detail === 'custom' ? settings.customPrompt.trim() : '';
+  const prompt = rule?.prompt.trim() || (isVideoOpen ? ownPrompt || PROMPTS[settings.detail] : OVERVIEW);
   return { prompt, language, rule, isOverview: prompt === OVERVIEW };
 }
 

@@ -36,13 +36,16 @@ export function fromLegacySettings(old: LegacySettings, defaults: Settings): Set
   const templates = old.userTemplates ?? [];
   const chosenPrompt = templates.find(item => !item.channel && item.id === old.selectedTemplateId);
 
+  const customPrompt = old.promptMode === 'custom' ? chosenPrompt?.template ?? '' : '';
+
   return {
     ...defaults,
     enabled: old.enabled !== false,
     summarizeWith: old.summarySource === 'chatbot' ? 'gemini' : 'youtube',
     language: old.language ?? defaults.language,
     rules: templates.filter(item => item.channel).map(toRule),
-    customPrompt: old.promptMode === 'custom' ? chosenPrompt?.template ?? '' : '',
+    detail: customPrompt ? 'custom' : defaults.detail,
+    customPrompt,
     thumbnailButton: old.buttonPosition !== 'off',
     sidePanel: old.watchPanel === 'comments' || old.watchPanel === 'description' || old.watchPanel === 'chapters' ? old.watchPanel : defaults.sidePanel,
     autoChapters: old.autoChapters ?? defaults.autoChapters,

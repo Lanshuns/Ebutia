@@ -366,10 +366,10 @@
     "message": "متقدم"
   },
   "customPrompt": {
-    "message": "طلب مخصص"
+    "message": "طلب من عندي"
   },
   "customPromptExample": {
-    "message": "يُستخدم في كل ملخص بدلًا من طلب Ebutia"
+    "message": "اكتب إزاي عايز ملخص الفيديو المفتوح"
   },
   "includeComments": {
     "message": "أضف أبرز التعليقات"
@@ -595,5 +595,17 @@
   },
   "notNow": {
     "message": "ليس الآن"
+  },
+  "detail": {
+    "message": "تفاصيل الملخص"
+  },
+  "brief": {
+    "message": "مختصر"
+  },
+  "standard": {
+    "message": "عادي"
+  },
+  "detailed": {
+    "message": "مفصّل"
   }
 }

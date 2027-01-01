@@ -3,6 +3,7 @@
 ## 3.1.0
 
 ### Added
+- **Summary detail** - choose Brief, Standard or Detailed in Settings, or write your own prompt there. Summaries from thumbnails stay short
 - **Skip music** - Ebutia no longer opens by itself or auto-summarizes on music videos; its buttons still work there, and Settings has the switch
 - **Full summary after an overview** - a summary made from a thumbnail says so on the video's page and offers the full one with times
 - **Don't show again** - on the note that says Gemini is used because YouTube's AI has nothing for a video
@@ -18,6 +19,7 @@
 
 ### Fixed
 - **Fullscreen** - the panel no longer stays over a fullscreen video
+- **Overview note** - it now shows when you open a video straight from its thumbnail summary, without reloading the page
 
 ## 3.0.0
 

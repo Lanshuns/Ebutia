@@ -171,6 +171,7 @@ export class Panel {
     const session = this.sessionFor(videoId);
     this.hideNotes();
     if (isWatchPage() && !isAlreadyHere) this.release();
+    if (!isAlreadyHere) this.shown = {};
     this.mount();
     if (!isWatchPage()) void this.restorePlace();
     else if (isAsked) this.bringIntoView();

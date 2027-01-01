@@ -12,7 +12,7 @@ import { chatText, savedSummary } from '../lib/history';
 import { t } from '../lib/i18n';
 import { youtubeLanguage } from '../lib/languages';
 import { send, type JobPlace, type JobState, type NewEntry } from '../lib/messages';
-import { answerLanguage, chaptersRequest, chatbotPrompt, followUpRequest, isDefaultPrompt, languageRequest, summaryRequest, viewersQuestion, withLanguage, withViewersNote, type SummaryRequest, type VideoText } from '../lib/prompts';
+import { answerLanguage, chaptersRequest, chatbotPrompt, followUpRequest, isBriefPrompt, isDefaultPrompt, languageRequest, summaryRequest, viewersQuestion, withLanguage, withViewersNote, type SummaryRequest, type VideoText } from '../lib/prompts';
 import { ConnectionError } from '../lib/patientFetch';
 import { activeRule, needsHandle } from '../lib/rules';
 import { recordStat } from '../lib/stats';
@@ -224,8 +224,9 @@ export class Session {
     }
     void saveVideoText(this.videoId, text);
     const { language } = request;
-    const isLongAnswer = !question && isDefaultPrompt(request.prompt) && text.transcript.length > SHORT_TRANSCRIPT;
-    const summaryPrompt = text.comments.length ? withViewersNote(request.prompt) : request.prompt;
+    const isBrief = isBriefPrompt(request.prompt);
+    const isLongAnswer = !question && isDefaultPrompt(request.prompt) && !isBrief && text.transcript.length > SHORT_TRANSCRIPT;
+    const summaryPrompt = text.comments.length && !isBrief ? withViewersNote(request.prompt) : request.prompt;
     const prompt = chatbotPrompt(question ?? summaryPrompt, question ? answerLanguage(language) : languageRequest(language), text);
     await this.startSummaryJob({
       chatbot: 'gemini',

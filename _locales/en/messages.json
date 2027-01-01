@@ -366,10 +366,10 @@
     "message": "Advanced"
   },
   "customPrompt": {
-    "message": "Custom prompt"
+    "message": "My own prompt"
   },
   "customPromptExample": {
-    "message": "Used for every summary instead of Ebutia’s own"
+    "message": "Write how you want the open video summarized"
   },
   "includeComments": {
     "message": "Include top comments"
@@ -595,5 +595,17 @@
   },
   "notNow": {
     "message": "Not now"
+  },
+  "detail": {
+    "message": "Summary detail"
+  },
+  "brief": {
+    "message": "Brief"
+  },
+  "standard": {
+    "message": "Standard"
+  },
+  "detailed": {
+    "message": "Detailed"
   }
 }

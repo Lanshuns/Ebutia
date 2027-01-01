@@ -2,6 +2,7 @@ export type ChatbotKey = 'gemini' | 'chatgpt' | 'grok' | 'perplexity' | 'mistral
 export type Source = 'youtube' | 'gemini';
 type IfUnavailable = 'ask' | 'gemini';
 export type SidePanel = 'videos' | 'comments' | 'description' | 'chapters' | 'ebutia';
+export type Detail = 'brief' | 'standard' | 'detailed' | 'custom';
 export type TextSize = 'small' | 'medium' | 'large';
 export type Theme = 'system' | 'light' | 'dark';
 
@@ -25,6 +26,7 @@ export interface Settings {
   ifUnavailable: IfUnavailable;
   language: string;
   rules: ChannelRule[];
+  detail: Detail;
   customPrompt: string;
   thumbnailButton: boolean;
   playerButton: boolean;

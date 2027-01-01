@@ -5,7 +5,7 @@ import { activeRule, parseChannel, saveRule } from '../src/lib/rules.ts';
 import type { Settings } from '../src/types.ts';
 
 const defaults: Settings = {
-  enabled: true, summarizeWith: 'youtube', ifUnavailable: 'ask', language: '', rules: [], customPrompt: '',
+  enabled: true, summarizeWith: 'youtube', ifUnavailable: 'ask', language: '', rules: [], detail: 'standard', customPrompt: '',
   thumbnailButton: true, playerButton: true, railButton: true, showContinue: true, showOptions: true, saveToGemini: false, sidePanel: 'videos', autoChapters: false, autoSummarize: false, startAfter: 2, includeComments: true, textSize: 'medium',
 };
 
@@ -16,6 +16,7 @@ test('keeps the choices of version 2 users', () => {
   }, defaults);
   assert.equal(settings.summarizeWith, 'gemini');
   assert.equal(settings.customPrompt, 'Short please');
+  assert.equal(settings.detail, 'custom');
   assert.equal(settings.thumbnailButton, false);
   assert.deepEqual(settings.rules, [{ id: 'r1', channel: { handle: 'ted', name: '@TED' }, prompt: 'List tools', language: '', enabled: true }]);
 });

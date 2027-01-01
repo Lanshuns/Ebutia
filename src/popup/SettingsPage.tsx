@@ -3,7 +3,7 @@ import { languageChoices } from '../lib/languages';
 import type { ShownSetting } from '../lib/openNext';
 import { startAfterChoices } from '../lib/startAfter';
 import { HOMEPAGE_URL } from '../lib/stores';
-import type { Settings, SidePanel, Source, TextSize, Theme } from '../types';
+import type { Detail, Settings, SidePanel, Source, TextSize, Theme } from '../types';
 import DataSection from './DataSection';
 import { Group, PageHeader, SelectRow, SwitchRow } from './ui';
 
@@ -23,6 +23,7 @@ interface SettingsPageProps {
 
 export default function SettingsPage({ settings, onChange, theme, onThemeChange, onLocaleChange, onOpenRules, onOpenNews, onBack, shownSetting }: SettingsPageProps) {
   const sources: { value: Source; label: string }[] = [{ value: 'youtube', label: 'YouTube AI' }, { value: 'gemini', label: 'Gemini' }];
+  const details: { value: Detail; label: string }[] = [{ value: 'brief', label: t('brief') }, { value: 'standard', label: t('standard') }, { value: 'detailed', label: t('detailed') }, { value: 'custom', label: t('customPrompt') }];
   const panels: { value: SidePanel; label: string; hint?: string }[] = [
     { value: 'ebutia', label: 'Ebutia' },
     { value: 'videos', label: t('panelVideos'), hint: t('panelVideosHint') },
@@ -43,6 +44,8 @@ export default function SettingsPage({ settings, onChange, theme, onThemeChange,
             {settings.summarizeWith === 'youtube' && <SwitchRow label={t('geminiBackup')} checked={settings.ifUnavailable === 'gemini'} onChange={isOn => onChange({ ifUnavailable: isOn ? 'gemini' : 'ask' })} />}
           </div>
           <SelectRow label={t('language')} value={settings.language} choices={languageChoices(t('languageOfYouTube'))} onChange={language => onChange({ language })} />
+          <SelectRow label={t('detail')} value={settings.detail} choices={details} onChange={detail => onChange({ detail })} />
+          {settings.detail === 'custom' && <label className="field"><textarea dir="auto" rows={3} aria-label={t('customPrompt')} placeholder={t('customPromptExample')} defaultValue={settings.customPrompt} onChange={event => onChange({ customPrompt: event.target.value.trim() })} /></label>}
           <div className="joined">
             <SwitchRow label={t('autoSummarize')} checked={settings.autoSummarize} onChange={autoSummarize => onChange({ autoSummarize })} />
             {settings.autoSummarize && <SelectRow label={t('startAfter')} value={String(settings.startAfter)} choices={startAfterChoices()} onChange={seconds => onChange({ startAfter: Number(seconds) })} />}
@@ -66,9 +69,6 @@ export default function SettingsPage({ settings, onChange, theme, onThemeChange,
         </Group>
         <details className="group advanced">
           <summary className="row">{t('advanced')}</summary>
-          <label className="field">{t('customPrompt')}
-            <textarea dir="auto" rows={3} placeholder={t('customPromptExample')} defaultValue={settings.customPrompt} onChange={event => onChange({ customPrompt: event.target.value.trim() })} />
-          </label>
           <SwitchRow label={t('includeComments')} note={t('includeCommentsNote')} checked={settings.includeComments} onChange={includeComments => onChange({ includeComments })} />
           <SwitchRow label={t('saveToGemini')} note={t('saveToGeminiNote')} checked={settings.saveToGemini} onChange={saveToGemini => onChange({ saveToGemini })} />
           <DataSection />
