@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.1.0
+
+### Added
+- **Skip music** - Ebutia no longer opens by itself or auto-summarizes on music videos; its buttons still work there, and Settings has the switch
+- **Full summary after an overview** - a summary made from a thumbnail says so on the video's page and offers the full one with times
+- **Don't show again** - on the note that says Gemini is used because YouTube's AI has nothing for a video
+
+### Changed
+- **Fewer permissions** - Ebutia asks for YouTube and Gemini only. ChatGPT, Claude, Grok, Perplexity and Mistral are asked for one at a time, the first time you continue a chat there
+- **Closing the panel** - shows the comments beside the video instead of more videos
+- **Settings** - "Side panel starts on" comes first, with the switches under it
+- **What's new** - the popup lists every change of every release, newest first
+
+### Removed
+- **Keyboard shortcut** - Alt+Shift+S is gone; the buttons on the video and its thumbnail do the same
+
+### Fixed
+- **Fullscreen** - the panel no longer stays over a fullscreen video
+
 ## 3.0.0
 
 ### Added
