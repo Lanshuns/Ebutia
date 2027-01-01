@@ -10,6 +10,7 @@
 
 ### Changed
 - **Fewer permissions** - Ebutia asks for YouTube and Gemini only. ChatGPT, Claude, Grok, Perplexity and Mistral are asked for one at a time, the first time you continue a chat there
+- **Thumbnail summaries** - shorter: the main point and two short paragraphs
 - **Closing the panel** - shows the comments beside the video instead of more videos
 - **Settings** - "Side panel starts on" comes first, with the switches under it
 - **What's new** - the popup lists every change of every release, newest first
