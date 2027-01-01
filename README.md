@@ -20,9 +20,7 @@
   </picture></a>
 </p>
 
-<p align="center">
-  <img src="assets/banner.webp" alt="Ebutia: a video summarized from its thumbnail on YouTube" width="720">
-</p>
+https://github.com/user-attachments/assets/5e080fd0-057b-4d25-8909-3300fbcd4671
 
 ## What is Ebutia?
 
