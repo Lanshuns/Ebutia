@@ -4,7 +4,7 @@ Thanks for wanting to help. Bug reports, translations and pull requests are all 
 
 ## Reporting a bug
 
-Open an [issue](https://github.com/Lanshuns/ebutia/issues) with:
+Open an [issue](https://github.com/Lanshuns/Ebutia/issues) with:
 
 - Your browser and its version, and Ebutia's version (at the bottom of Settings)
 - Your YouTube interface language
@@ -14,6 +14,7 @@ Open an [issue](https://github.com/Lanshuns/ebutia/issues) with:
 ## Before you write code
 
 - Run the tests and build both browsers before opening a pull request: `npm test && npm run build:all`
+- Run `npx tsc --noEmit --noUnusedLocals --noUnusedParameters -p .` too, the checks on GitHub do
 - No comments in code
 - English and Arabic strings in `_locales/` stay at full key parity
 - Layout CSS uses logical properties, and colours come from the tokens in `src/styles/tokens.css`
@@ -28,6 +29,7 @@ Open an [issue](https://github.com/Lanshuns/ebutia/issues) with:
 | `src/hidden/` | The hidden page that holds Gemini |
 | `src/chatbot/` | Runs inside a chatbot's page: sends the prompt and reads the answer |
 | `src/popup/` | The popup, in React |
+| `src/allow/` | The small window that asks for access to one chatbot site |
 | `src/lib/` | Shared code. Messages between the parts are typed in `messages.ts` |
 | `config.json` | The selectors for YouTube and each chatbot; start here when a site changes its page |
 

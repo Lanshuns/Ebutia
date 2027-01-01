@@ -6,18 +6,18 @@
 </picture>Ebutia</h1>
 
 <p><b>Know what a YouTube video says before you open it.</b><br>
-Summary, chapters, transcript and answers in one panel, with no account and no API key.</p>
+Summary, chapters, transcript and answers in one panel, with no API key and no extra account.</p>
 
 <br clear="left">
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/store-cards/chromium-dark.svg">
-    <img src="https://raw.githubusercontent.com/Lanshuns/ebutia/store-cards/chromium-light.svg" alt="Add Ebutia to Chrome, Edge, Brave and other Chromium browsers from the Chrome Web Store" width="380">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lanshuns/Ebutia/store-cards/chromium-dark.svg">
+    <img src="https://raw.githubusercontent.com/Lanshuns/Ebutia/store-cards/chromium-light.svg" alt="Add Ebutia to Chrome, Edge, Brave and other Chromium browsers from the Chrome Web Store" width="380">
   </picture></a>
   <a href="https://addons.mozilla.org/en-US/firefox/addon/ebutia/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/store-cards/firefox-dark.svg">
-    <img src="https://raw.githubusercontent.com/Lanshuns/ebutia/store-cards/firefox-light.svg" alt="Add Ebutia to Firefox, LibreWolf, Zen and other Firefox-based browsers from Firefox Add-ons" width="380">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lanshuns/Ebutia/store-cards/firefox-dark.svg">
+    <img src="https://raw.githubusercontent.com/Lanshuns/Ebutia/store-cards/firefox-light.svg" alt="Add Ebutia to Firefox, LibreWolf, Zen and other Firefox-based browsers from Firefox Add-ons" width="380">
   </picture></a>
 </p>
 
@@ -27,7 +27,7 @@ https://github.com/user-attachments/assets/852bee9f-25db-4eac-97b3-f93286c31375
 
 Ebutia is a browser extension that tells you what a YouTube video says. Press its icon on any thumbnail and read a short overview before you open the video. On the video's page, one panel beside the player holds the summary, the chapters, the transcript and your questions.
 
-It is free, needs no account and no API key, and works in Chrome and Firefox, in English and Arabic.
+It is free, needs no API key and no extra account, and works in Chrome and Firefox, in English and Arabic.
 
 ## What you can do
 
@@ -41,11 +41,11 @@ It is free, needs no account and no API key, and works in Chrome and Firefox, in
 
 ## How it works
 
-YouTube already has an AI that can summarize a video and answer questions about it. Ebutia asks that same AI, through the YouTube session you are already signed in to, and shows the answer in its own panel.
+YouTube already has an AI that can summarize a video and answer questions about it. Ebutia asks that same AI, through the YouTube session you are already signed in to, and shows the answer in its own panel. That AI needs you to be signed in to YouTube, and YouTube doesn't offer it for every account, country or video.
 
 When YouTube has nothing for a video, Gemini writes the summary instead. It runs in the background, with no Gemini account and no extra tab, and Ebutia asks before using it unless you choose otherwise.
 
-Ebutia has no server of its own, so there is nothing between you and those two services.
+Your videos, questions and summaries never pass through a server of ours. The only things that reach us are the ones you send yourself, such as an error report.
 
 ## Privacy
 - Talks to YouTube, to the chatbot that answers you, and to ebutia.com only for its own pages and the reports you send
@@ -63,7 +63,7 @@ Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/ebut
 <summary>Install without a store</summary>
 
 **Chrome, Edge, Brave and other Chromium browsers**
-1. Download `chrome-vX.Y.Z.zip` from the latest [release](https://github.com/Lanshuns/ebutia/releases) and unzip it
+1. Download `chrome-vX.Y.Z.zip` from the latest [release](https://github.com/Lanshuns/Ebutia/releases) and unzip it
 2. Open your extensions page (`chrome://extensions`, or `edge://extensions` in Edge) and turn on **Developer mode**
 3. Click **Load unpacked** and pick the unzipped folder
 
@@ -81,8 +81,8 @@ A build loaded this way doesn't update itself, so check Releases for new version
 Requires Node.js 22.18 or newer.
 
 ```bash
-git clone https://github.com/Lanshuns/ebutia.git
-cd ebutia
+git clone https://github.com/Lanshuns/Ebutia.git
+cd Ebutia
 npm ci
 npm run dev            # Chrome, watches into dist_chrome/
 npm run dev:firefox    # Firefox, watches into dist_firefox/

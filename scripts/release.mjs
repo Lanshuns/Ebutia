@@ -35,4 +35,4 @@ run(`git tag ${tag}`);
 run(`git push origin main ${tag}`);
 
 console.log(`\n${tag} pushed. GitHub Actions is publishing it:`);
-console.log('https://github.com/Lanshuns/ebutia/actions/workflows/release.yml');
+console.log('https://github.com/Lanshuns/Ebutia/actions/workflows/release.yml');

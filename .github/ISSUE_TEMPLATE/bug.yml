@@ -1,0 +1,50 @@
+name: Bug
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got. A screenshot or a short recording helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: Video link
+      description: If it happens on one video only.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 150, Brave 1.90
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ebutia version
+      description: At the bottom of Settings.
+      placeholder: 3.0.0
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: YouTube language
+      placeholder: English
+  - type: dropdown
+    id: source
+    attributes:
+      label: Who was answering?
+      options:
+        - YouTube's AI
+        - Gemini
+        - Not sure
+  - type: textarea
+    id: report
+    attributes:
+      label: Error report
+      description: Optional. Turn on "Collect error reports" under Advanced in Settings, repeat the problem, then copy the text shown by "Send report".
+      render: text
