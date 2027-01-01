@@ -1,13 +1,14 @@
-<p align="center">
-  <img src="assets/images/logo-256.png" alt="Ebutia logo" width="96">
-</p>
+<h1><picture>
+  <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-small.png 3x">
+  <source media="(min-width: 1280px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-wide.png 2x">
+  <source media="(min-width: 768px)" srcset="https://raw.githubusercontent.com/Lanshuns/ebutia/main/assets/images/logo-256.png 2x">
+  <img src="https://raw.githubusercontent.com/Lanshuns/ebutia/main/public/icons/ebutia-128.png" alt="Ebutia logo" align="left">
+</picture>Ebutia</h1>
 
-<h1 align="center">Ebutia</h1>
+<p><b>Know what a YouTube video says before you open it.</b><br>
+Summary, chapters, transcript and answers in one panel, with no account and no API key.</p>
 
-<p align="center">
-  <b>Know what a YouTube video says before you open it.</b><br>
-  Summary, chapters, transcript and answers in one panel, with no account and no API key.
-</p>
+<br clear="left">
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/ebutia/hkddfhfjnkcjmonhgalhnklgldhlhabm"><picture>
@@ -20,7 +21,7 @@
   </picture></a>
 </p>
 
-https://github.com/user-attachments/assets/5e080fd0-057b-4d25-8909-3300fbcd4671
+https://github.com/user-attachments/assets/852bee9f-25db-4eac-97b3-f93286c31375
 
 ## What is Ebutia?
 
