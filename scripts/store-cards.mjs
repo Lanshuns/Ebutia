@@ -49,8 +49,8 @@ const fetchChrome = async () => {
   const users = html.match(/>([\d,]+\+?) users?</)?.[1];
   const rating = html.match(/>([\d.]+) out of 5</)?.[1];
   const version = html.match(/>Version<\/div><div[^>]*>([\d.]+)</)?.[1];
-  if (!users || !version) throw new Error('Could not read the Chrome Web Store listing');
-  return { version, users, rating: rating ? Number(rating).toFixed(1) : null };
+  if (!version) throw new Error('Could not read the Chrome Web Store listing');
+  return { version, users: users ?? '0', rating: rating ? Number(rating).toFixed(1) : null };
 };
 
 const refresh = async (name, fetcher, previous) => {
