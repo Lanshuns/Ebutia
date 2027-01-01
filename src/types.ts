@@ -31,6 +31,7 @@ export interface Settings {
   railButton: boolean;
   sidePanel: SidePanel;
   hideVideos: boolean;
+  skipMusic: boolean;
   replaceMenus: boolean;
   autoChapters: boolean;
   autoSummarize: boolean;
@@ -39,6 +40,7 @@ export interface Settings {
   textSize: TextSize;
   showContinue: boolean;
   showOptions: boolean;
+  showSwitched: boolean;
   saveToGemini: boolean;
 }
 

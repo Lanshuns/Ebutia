@@ -27,6 +27,10 @@ export function chatbotForHost(host: string): Chatbot | undefined {
   return CHATBOTS.find(chatbot => chatbot.hosts.some(known => host === known || host.endsWith(`.${known}`)));
 }
 
+export function chatbotOrigin({ baseUrl }: Chatbot): string {
+  return `${new URL(baseUrl).origin}/*`;
+}
+
 export function chatbotName(key: string): string {
   return getChatbot(key)?.name ?? key;
 }

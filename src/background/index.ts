@@ -8,11 +8,11 @@ import { getVideoId, watchUrl } from '../lib/video';
 import { markWatched } from '../lib/watched';
 import { announceUpdate } from '../lib/whatsNew';
 import { changeHistory } from './history';
-import { chatEnded, endJob, frameLoaded, reportJob, startJob, takeJob } from './jobs';
+import { chatEnded, dropJob, endJob, frameLoaded, openJob, reportJob, startJob, takeJob } from './jobs';
 import { leaveChat } from './openChat';
 import { cleanOldData } from './cleanup';
 import './turns';
-import { openSidePanel, readPageChapters, readYouTubeConfig } from './youtubePage';
+import { openSidePanel, readCategory, readPageChapters, readYouTubeConfig } from './youtubePage';
 
 const SUMMARIZE_LINK = 'ebutia-summarize';
 const TAB_READY_TRIES = 60;
@@ -60,6 +60,8 @@ async function onYouTube<Answer>(run: (tabId: number) => Promise<Answer>): Promi
 listen({
   changeHistory,
   startJob,
+  openJob,
+  dropJob,
   takeJob,
   reportJob,
   frameLoaded,
@@ -77,6 +79,7 @@ listen({
   watchedFromPopup: videoId => markWatched(videoId),
   youtubeConfig: (videoId, sender) => readYouTubeConfig(tabOf(sender), videoId),
   pageChapters: (videoId, sender) => readPageChapters(tabOf(sender), videoId),
+  videoCategory: (videoId, sender) => readCategory(tabOf(sender), videoId),
   openSettings: async (setting, sender) => {
     await openNext(setting);
     await chrome.action.openPopup({ windowId: sender.tab?.windowId }).catch(() => chrome.tabs.create({ url: chrome.runtime.getURL('src/popup/index.html') }));
@@ -128,6 +131,5 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
 });
 chrome.runtime.onStartup.addListener(() => void showBadge());
 chrome.contextMenus.onClicked.addListener((info, tab) => void summarizeIn(tab, info.linkUrl));
-chrome.commands.onCommand.addListener((_command, tab) => void summarizeIn(tab, tab?.url));
 onSettingsChange(() => void showBadge());
 onLocaleChange(() => void buildMenu());

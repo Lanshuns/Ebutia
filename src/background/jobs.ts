@@ -1,7 +1,7 @@
 import { chaptersFromAnswer, coversVideo } from '../lib/chapterText';
 import { saveChapters } from '../lib/chapters';
 import { callChat } from '../lib/chatCall';
-import { getChatbot, type Chatbot } from '../lib/chatbots';
+import { chatbotOrigin, getChatbot, type Chatbot } from '../lib/chatbots';
 import { sendToPopup, sendToTab, type BackgroundHandlers, type ChatbotJob, type JobState } from '../lib/messages';
 import { recordStat } from '../lib/stats';
 import { closeHiddenFrame, keepHiddenFrame, openHiddenFrame } from './hiddenPage';
@@ -20,6 +20,7 @@ const OPEN_AFTER_LOAD_MS = 2500;
 const LATE_CHANGES_MS = 8000;
 const ANSWER_CALL_MS = 3000;
 const WINDOW_SIZE = { width: 520, height: 700 };
+const ALLOW_SIZE = { width: 440, height: 360 };
 
 const jobKey = (id: string) => `ebutiaJob:${id}`;
 
@@ -75,6 +76,36 @@ async function startHidden(chatbot: Chatbot, id: string, url: string): Promise<v
   if (job && !await askOpenChat(chatbot, id, url, job)) await openNewChat(chatbot, id, url, job);
 }
 
+const jobUrl = (chatbot: Chatbot, id: string) => `${chatbot.baseUrl}#ebutia=${id}`;
+
+async function addChatbotScript(chatbot: Chatbot): Promise<void> {
+  const origin = chatbotOrigin(chatbot);
+  const id = `ebutia-${chatbot.key}`;
+  const isBuiltIn = chrome.runtime.getManifest().host_permissions?.includes(origin);
+  if (isBuiltIn || (await chrome.scripting.getRegisteredContentScripts({ ids: [id] })).length) return;
+  await chrome.scripting.registerContentScripts([{ id, matches: [origin], js: ['chatbotScript.js'], runAt: 'document_start', allFrames: true }]).catch(() => undefined);
+}
+
+async function openTab(chatbot: Chatbot, id: string, tabId?: number): Promise<void> {
+  await addChatbotScript(chatbot);
+  const tab = tabId === undefined ? undefined : await chrome.tabs.get(tabId).catch(() => undefined);
+  await chrome.tabs.create({ url: jobUrl(chatbot, id), ...tab && { index: tab.index + 1, openerTabId: tab.id, windowId: tab.windowId } });
+  if (tab) await chrome.windows.update(tab.windowId, { focused: true });
+}
+
+async function askToAllow(chatbot: Chatbot, id: string): Promise<void> {
+  const url = chrome.runtime.getURL(`src/allow/index.html?chatbot=${chatbot.key}&job=${id}`);
+  await chrome.windows.create({ url, type: 'popup', ...ALLOW_SIZE });
+}
+
+export const dropJob: BackgroundHandlers['dropJob'] = id => chrome.storage.session.remove(jobKey(id));
+
+export const openJob: BackgroundHandlers['openJob'] = async id => {
+  const job = await loadJob(id);
+  const chatbot = getChatbot(job?.chatbot);
+  if (job && chatbot) await openTab(chatbot, id, job.tabId);
+};
+
 export const startJob: BackgroundHandlers['startJob'] = async (job, sender) => {
   const chatbot = getChatbot(job.chatbot);
   const { tab } = sender;
@@ -83,15 +114,16 @@ export const startJob: BackgroundHandlers['startJob'] = async (job, sender) => {
 
   const id = crypto.randomUUID();
   await saveJob(id, { ...job, tabId, chat: id });
-  const url = `${chatbot.baseUrl}#ebutia=${id}`;
+  const url = jobUrl(chatbot, id);
   if (job.place === 'window') {
     const opened = await chrome.windows.create({ url, type: 'popup', ...WINDOW_SIZE });
     await saveJob(id, { ...job, tabId, chat: id, windowId: opened?.id });
   } else if (job.place === 'hidden') {
     await startHidden(chatbot, id, url);
-  } else if (tab) {
-    await chrome.tabs.create({ url, index: tab.index + 1, openerTabId: tabId, windowId: tab.windowId });
-    await chrome.windows.update(tab.windowId, { focused: true });
+  } else if (await chrome.permissions.contains({ origins: [chatbotOrigin(chatbot)] })) {
+    await openTab(chatbot, id, tabId);
+  } else {
+    await askToAllow(chatbot, id);
   }
   return url;
 };

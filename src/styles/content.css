@@ -101,6 +101,9 @@
   height: calc(100vh - 72px);
 }
 
+:fullscreen .ebutia-panel,
+:fullscreen .ebutia-player-button { display: none !important; }
+
 .ebutia-panel.at-edge {
   position: fixed;
   z-index: 2100;
@@ -285,6 +288,8 @@ ytd-watch-flexy[fixed-panel-expanded] #secondary-inner > .ebutia-panel {
 .ebutia-panel .ebutia-actions .ebutia-icon-button:hover { color: var(--eb-ink); }
 .ebutia-actions .ebutia-icon { width: 17px; height: 17px; }
 .ebutia-switched { margin-block-end: 18px !important; padding: 10px 12px; border-radius: 10px; background: var(--eb-tint); animation: ebutia-appear 0.3s both; }
+
+.ebutia-panel .ebutia-switched .ebutia-link { margin-block-start: 6px; font-weight: 600; }
 
 .ebutia-fold { margin-block-start: 22px !important; padding-block-start: 14px; border-block-start: 1px solid var(--eb-rule); }
 .ebutia-fold summary { display: flex; align-items: center; justify-content: space-between; margin-block: 0 !important; padding-block: 4px; cursor: pointer; list-style: none; }

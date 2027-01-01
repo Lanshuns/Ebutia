@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: December 31, 2026
+Last updated: January 1, 2027
 
 Ebutia is a browser extension that summarizes YouTube videos using YouTube's own built-in AI or Gemini. It has no account, no analytics and no tracking. This page explains what the extension stores, who it talks to, and why it needs each permission.
 
@@ -35,11 +35,12 @@ Ebutia makes no other network requests. It does not sell or share any data.
 
 - **Storage**: to keep the data listed above
 - **www.youtube.com**: where Ebutia works
-- **Scripting**: to read YouTube's page configuration, your session and the video's chapters from a YouTube tab, and to open YouTube's comments or description beside the video if you choose that
+- **Scripting**: to read YouTube's page configuration, your session and the video's chapters and category from a YouTube tab, and to open YouTube's comments or description beside the video if you choose that. After you allow a chatbot site, it also registers Ebutia's own script for that site
 - **Declarative net request**: to let Gemini load inside Ebutia's hidden page. The rule covers only that page, never your tabs, and is removed after a minute
 - **Offscreen** (Chrome): the hidden page itself
 - **Context menus**: to add Summarize to the right-click menu on YouTube links
-- **chatgpt.com, claude.ai, www.perplexity.ai, gemini.google.com, grok.com, chat.mistral.ai**: to place your prompt in the chatbot you choose. Ebutia does nothing on these sites unless it opened them for your prompt
+- **gemini.google.com**: to place your prompt in Gemini and read its answer. Ebutia does nothing there unless it opened Gemini for your prompt
+- **chatgpt.com, claude.ai, www.perplexity.ai, grok.com, chat.mistral.ai** (optional): Ebutia has no access to these sites when you install it. The first time you press one under "Continue chat with", it asks for that site only, to place your prompt there
 
 On Firefox, Ebutia declares "website content", because the video's text goes to the chatbot you choose. Diagnostics reports also ask for the optional "technical and interaction data" permission the first time you send one.
 

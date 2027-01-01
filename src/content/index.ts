@@ -11,7 +11,7 @@ import { addPlayerButton, clearChapterMarks, removePlayerButton } from './player
 import { RailButton } from './rail';
 import { showRefreshNote } from './refreshNote';
 import { Session } from './session';
-import { hasFreeColumn, openSidePanel } from './sidePanel';
+import { hasFreeColumn, isMusic, openSidePanel } from './sidePanel';
 import { startThumbnailButton } from './thumbnails';
 import { isOpenVideo } from './videoData';
 import { startWatched } from './watched';
@@ -40,7 +40,7 @@ async function start(): Promise<void> {
   const summarize = (id: string) => whenAlive(() => void panel.open(id).summarizeOnce());
   const onVideo = (run: (id: string) => void) => () => { if (videoId) run(videoId); };
   const toggle = (id: string) => whenAlive(() => {
-    if (panel.isOpen && panel.videoId === id) panel.close();
+    if (panel.isOpen && panel.videoId === id) panel.leave();
     else void panel.open(id).open();
   });
 
@@ -56,8 +56,10 @@ async function start(): Promise<void> {
     if (isPageRead && session.chapters.kind === 'none' && settings().summarizeWith === 'youtube' && !session.chapters.problem && !document.hidden) await session.startChapters(() => session.makeChapters());
   };
 
+  const opensByItself = async (id: string) => await hasFreeColumn(id) && !(settings().skipMusic && await isMusic(id));
+
   const openBeside = async (id: string, tab: 'summary' | 'chapters', isAsked: boolean) => {
-    const isFree = isAsked || await hasFreeColumn(id);
+    const isFree = isAsked || await opensByItself(id);
     if (!isFree || !isOpenVideo(id) || panel.isOpen) return;
     void panel.open(id, tab, isAsked).open();
     void panel.showNote('defaultNote');
@@ -70,7 +72,7 @@ async function start(): Promise<void> {
 
   const summarizeByItself = async (id: string) => {
     await untilVisible();
-    if (!await hasFreeColumn(id) || videoId !== id || panel.isOpen) return;
+    if (!await opensByItself(id) || videoId !== id || panel.isOpen) return;
     whenAlive(() => void panel.open(id, 'summary', false).summarizeAfter(settings().startAfter));
     void panel.showNote('defaultNote');
   };

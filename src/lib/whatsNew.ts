@@ -1,8 +1,7 @@
 const KEY = 'ebutiaHasNews';
-const NEWS_VERSION = 3;
 
-export async function announceUpdate(previousVersion = ''): Promise<void> {
-  if (parseInt(previousVersion) < NEWS_VERSION) await chrome.storage.local.set({ [KEY]: true });
+export async function announceUpdate(previousVersion?: string): Promise<void> {
+  if (previousVersion !== chrome.runtime.getManifest().version) await chrome.storage.local.set({ [KEY]: true });
 }
 
 export async function hasNews(): Promise<boolean> {

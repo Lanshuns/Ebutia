@@ -4,7 +4,7 @@ import { resolve } from 'path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
-const COPIED = ['_locales', 'public/icons', 'public/fonts'];
+const COPIED = ['_locales', 'public/icons', 'public/fonts', 'CHANGELOG.md'];
 
 function copyStaticFiles(browser: string, outDir: string): Plugin {
   return {
@@ -48,6 +48,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           popup: resolve(__dirname, 'src/popup/index.html'),
+          allow: resolve(__dirname, 'src/allow/index.html'),
           ...(browser === 'chrome' && { hidden: resolve(__dirname, 'src/hidden/index.html') }),
           background: resolve(__dirname, 'src/background/index.ts'),
         },

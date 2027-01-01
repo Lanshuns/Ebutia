@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "default_locale": "en",
   "name": "__MSG_extName__",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "__MSG_extDesc__",
   "icons": {
     "16": "public/icons/ebutia-16.png",
@@ -39,10 +39,12 @@
   ],
   "host_permissions": [
     "https://www.youtube.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "optional_host_permissions": [
     "https://www.perplexity.ai/*",
     "https://chatgpt.com/*",
     "https://claude.ai/*",
-    "https://gemini.google.com/*",
     "https://grok.com/*",
     "https://chat.mistral.ai/*"
   ],
@@ -67,12 +69,7 @@
     },
     {
       "matches": [
-        "https://www.perplexity.ai/*",
-        "https://chatgpt.com/*",
-        "https://claude.ai/*",
-        "https://gemini.google.com/*",
-        "https://grok.com/*",
-        "https://chat.mistral.ai/*"
+        "https://gemini.google.com/*"
       ],
       "js": [
         "chatbotScript.js"
@@ -101,13 +98,5 @@
         "https://chat.mistral.ai/*"
       ]
     }
-  ],
-  "commands": {
-    "summarize-current": {
-      "suggested_key": {
-        "default": "Alt+Shift+S"
-      },
-      "description": "__MSG_commandSummarize__"
-    }
-  }
+  ]
 }

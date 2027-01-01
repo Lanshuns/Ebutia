@@ -13,6 +13,7 @@ import { button, dropdown, el, iconButton, image } from './dom';
 import { playFrom } from './player';
 import { progressView, waitingLines } from './progressView';
 import type { Session, SummaryState } from './session';
+import { isOpenVideo } from './videoData';
 
 export interface PanelActions {
   hasRule: () => boolean;
@@ -104,6 +105,11 @@ function answerActions(...buttons: HTMLElement[]): HTMLElement {
   return row;
 }
 
+function overviewNote(session: Session): HTMLElement {
+  return el('p', 'ebutia-switched', t('overviewNote'),
+    button('ebutia-link', t('summarizeWithTimes'), () => void session.summarize()));
+}
+
 function summaryView(session: Session, state: Extract<SummaryState, { kind: 'summary' }>, actions: PanelActions): HTMLElement[] {
   const { entry, asking, draft, unanswered } = state;
   const { main, viewers } = splitViewers(entry);
@@ -119,6 +125,7 @@ function summaryView(session: Session, state: Extract<SummaryState, { kind: 'sum
   );
   return [
     entry.question && el('p', 'ebutia-question', entry.question),
+    entry.isOverview && !asking && isOpenVideo(entry.videoId) && overviewNote(session),
     summaryText(entry.videoId, main, session.video?.seconds ?? 0, entry.isOverview, viewers),
     answerActions(
       iconButton('copy', t('copySummary'), () => actions.copy(entry.summary)),

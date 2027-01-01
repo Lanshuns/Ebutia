@@ -1,12 +1,9 @@
 {
-  "commandSummarize": {
-    "message": "لخّص الفيديو الحالي"
-  },
   "extName": {
     "message": "Ebutia - تلخيص فيديوهات يوتيوب"
   },
   "extDesc": {
-    "message": "اعرف الفيديو بيقول إيه قبل ما تفتحه. اضغط على صورته واقرا الملخص، واسأل عن أي حاجة فيه. من غير تسجيل عندنا."
+    "message": "اعرف الفيديو بيقول إيه قبل ما تفتحه. اضغط الأيقونة اللي على صورته، واقرا الملخص، واسأل عن أي حاجة فيه."
   },
   "summarize": {
     "message": "لخّص"
@@ -533,44 +530,11 @@
   "whatsNew": {
     "message": "الجديد"
   },
-  "ebutiaIsNew": {
-    "message": "وصل الإصدار الثالث من Ebutia."
+  "ebutiaUpdated": {
+    "message": "Ebutia اتحدّثت للإصدار $1."
   },
-  "news_panel": {
-    "message": "لوحة واحدة بجانب الفيديو"
-  },
-  "news_panel_text": {
-    "message": "الملخص والفصول والنص وأسئلتك في مكان واحد. اسحب حافتها لتغيير حجمها."
-  },
-  "news_gemini": {
-    "message": "Gemini دون علامة تبويب جديدة"
-  },
-  "news_gemini_text": {
-    "message": "يعمل في الخلفية دون حساب، ويظهر الرد بجانب الفيديو."
-  },
-  "news_chapters": {
-    "message": "فصول لأي فيديو"
-  },
-  "news_chapters_text": {
-    "message": "إن لم يكن للفيديو فصول، ينشئها Ebutia لك."
-  },
-  "news_transcript": {
-    "message": "نص يمكن البحث فيه"
-  },
-  "news_transcript_text": {
-    "message": "ابحث فيما قيل، واضغط أي سطر للانتقال إليه."
-  },
-  "news_questions": {
-    "message": "اسأل بلغتك"
-  },
-  "news_questions_text": {
-    "message": "يأتيك الرد بلغة سؤالك."
-  },
-  "news_popup": {
-    "message": "إعدادات أقل"
-  },
-  "news_popup_text": {
-    "message": "ملخصاتك وقواعدك واختياراتك كما هي."
+  "latest": {
+    "message": "الأحدث"
   },
   "undo": {
     "message": "تراجع"
@@ -580,9 +544,6 @@
   },
   "ruleDeleted": {
     "message": "حُذفت القاعدة"
-  },
-  "shortcut": {
-    "message": "اختصار التلخيص"
   },
   "copyOldPrompts": {
     "message": "نسخ تعليمات الإصدار السابق"
@@ -607,5 +568,32 @@
   },
   "menusNote": {
     "message": "تُفتح الفصول والنص في Ebutia."
+  },
+  "dontShowAgain": {
+    "message": "لا تُظهر هذا مرة أخرى"
+  },
+  "overviewNote": {
+    "message": "هذا ملخص سريع من الصورة المصغّرة."
+  },
+  "summarizeWithTimes": {
+    "message": "اعرض الملخص الكامل بالأوقات"
+  },
+  "skipMusic": {
+    "message": "تخطّي فيديوهات الموسيقى"
+  },
+  "skipMusicNote": {
+    "message": "تبقى Ebutia مغلقة عليها حتى تفتحها أنت"
+  },
+  "allowTitle": {
+    "message": "السماح لـ Ebutia بالكتابة في $1؟"
+  },
+  "allowText": {
+    "message": "تطلب Ebutia الإذن مرة واحدة لموقع $1 فقط، لتضع فيه نص الفيديو ومحادثتك. لا تفعل شيئًا في هذا الموقع إلا إذا بدأت أنت."
+  },
+  "allow": {
+    "message": "سماح"
+  },
+  "notNow": {
+    "message": "ليس الآن"
   }
 }

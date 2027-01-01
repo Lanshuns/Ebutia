@@ -1,5 +1,7 @@
 import { t } from '../lib/i18n';
-import { el } from './dom';
+import { saveSettings } from '../lib/settings';
+import { settings } from './currentSettings';
+import { button, el } from './dom';
 import type { Progress, Stage } from './session';
 
 const STAGES: Record<Progress['source'], Stage[]> = {
@@ -25,6 +27,17 @@ function chapterLines(): HTMLElement[] {
   });
 }
 
+function noteLine(note: string): HTMLElement[] {
+  if (note === t('waitingTurn')) return [el('p', 'ebutia-switched ebutia-waits', note)];
+  if (note !== t('switchedToGemini')) return [el('p', 'ebutia-switched', note)];
+  if (!settings().showSwitched) return [];
+  const line = el('p', 'ebutia-switched', note, button('ebutia-link', t('dontShowAgain'), () => {
+    line.remove();
+    void saveSettings({ showSwitched: false });
+  }));
+  return [line];
+}
+
 export function progressView({ source, stage, note }: Progress, makesChapters = false): HTMLElement[] {
   const current = STAGES[source].indexOf(stage);
   const steps = STAGES[source].map((step, index) => {
@@ -34,5 +47,5 @@ export function progressView({ source, stage, note }: Progress, makesChapters = 
   });
   const list = el('ol', 'ebutia-steps', ...steps);
   list.setAttribute('aria-live', 'polite');
-  return [...note ? [el('p', note === t('waitingTurn') ? 'ebutia-switched ebutia-waits' : 'ebutia-switched', note)] : [], list, ...makesChapters ? chapterLines() : waitingLines(), el('p', 'ebutia-slow', t('slowNote'))];
+  return [...note ? noteLine(note) : [], list, ...makesChapters ? chapterLines() : waitingLines(), el('p', 'ebutia-slow', t('slowNote'))];
 }

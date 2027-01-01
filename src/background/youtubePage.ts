@@ -80,6 +80,18 @@ export function readPageChapters(tabId: number, videoId: string): Promise<PageCh
   }, [videoId]);
 }
 
+export function readCategory(tabId: number, videoId: string): Promise<string | null> {
+  return runInPage(tabId, (expected: string) => {
+    type Player = Element & { getPlayerResponse?: () => {
+      videoDetails?: { videoId?: string };
+      microformat?: { playerMicroformatRenderer?: { category?: string } };
+    } | null };
+    const response = (document.querySelector('#movie_player') as Player | null)?.getPlayerResponse?.();
+    if (response?.videoDetails?.videoId !== expected) return null;
+    return response.microformat?.playerMicroformatRenderer?.category ?? '';
+  }, [videoId]);
+}
+
 const PANEL_IDS: Partial<Record<SidePanel, string>> = {
   comments: 'engagement-panel-comments-section',
   description: 'engagement-panel-structured-description',

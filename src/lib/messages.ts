@@ -56,6 +56,8 @@ export type WatchedOutcome = 'markedWatched' | 'problem_signedOut' | 'somethingF
 interface BackgroundRequests {
   changeHistory: { ask: HistoryChange; answer: string };
   startJob: { ask: ChatbotJob; answer: string };
+  openJob: { ask: string; answer: void };
+  dropJob: { ask: string; answer: void };
   takeJob: { ask: string; answer: ChatbotJob | null };
   reportJob: { ask: { id: string; state: JobState; draft?: string; answer?: string; chatUrl?: string }; answer: void };
   frameLoaded: { ask: string; answer: void };
@@ -65,6 +67,7 @@ interface BackgroundRequests {
   stayAwake: { ask: null; answer: void };
   youtubeConfig: { ask: string; answer: YouTubeConfig | null };
   pageChapters: { ask: string; answer: PageChapters | null };
+  videoCategory: { ask: string; answer: string | null };
   openSidePanel: { ask: { videoId: string; panel: SidePanel; replaceOpen: boolean }; answer: boolean };
   openSettings: { ask: ShownSetting; answer: void };
   askFromPopup: { ask: { entryId: string; videoId: string; question: string; context: string; language: string }; answer: void };

@@ -14,7 +14,7 @@ export function ruleForm(channel: Channel, close: (outcome?: 'ruleSaved' | 'rule
     await saveSettings({ rules: saveRule(settings().rules, rule) });
     close(outcome);
   };
-  const prompt = el('textarea', 'ebutia-textarea');
+  const prompt = el('textarea');
   prompt.dir = 'auto';
   prompt.placeholder = t('rulePromptExample');
   prompt.value = draft.prompt;

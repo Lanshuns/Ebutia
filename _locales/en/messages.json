@@ -1,12 +1,9 @@
 {
-  "commandSummarize": {
-    "message": "Summarize the current video"
-  },
   "extName": {
     "message": "Ebutia - AI YouTube Summarizer"
   },
   "extDesc": {
-    "message": "Know what a YouTube video says before you open it. Press its thumbnail, read the summary, ask anything. No sign-up with us."
+    "message": "Know what a YouTube video says before you open it. Press the icon on its thumbnail, read the summary, and ask anything about it."
   },
   "summarize": {
     "message": "Summarize"
@@ -533,44 +530,11 @@
   "whatsNew": {
     "message": "What’s new"
   },
-  "ebutiaIsNew": {
-    "message": "Ebutia 3 is here."
+  "ebutiaUpdated": {
+    "message": "Ebutia was updated to $1."
   },
-  "news_panel": {
-    "message": "One panel beside the video"
-  },
-  "news_panel_text": {
-    "message": "The summary, chapters, transcript and your questions share one place. Drag its edge to resize it."
-  },
-  "news_gemini": {
-    "message": "Gemini without a new tab"
-  },
-  "news_gemini_text": {
-    "message": "It works in the background with no account, and the answer appears beside the video."
-  },
-  "news_chapters": {
-    "message": "Chapters for any video"
-  },
-  "news_chapters_text": {
-    "message": "When a video has none, Ebutia can generate them."
-  },
-  "news_transcript": {
-    "message": "Searchable transcript"
-  },
-  "news_transcript_text": {
-    "message": "Search what is said and press a line to jump to it."
-  },
-  "news_questions": {
-    "message": "Ask in your language"
-  },
-  "news_questions_text": {
-    "message": "The answer comes in the language of your question."
-  },
-  "news_popup": {
-    "message": "Fewer settings"
-  },
-  "news_popup_text": {
-    "message": "Your summaries, rules and choices are still here."
+  "latest": {
+    "message": "Latest"
   },
   "undo": {
     "message": "Undo"
@@ -580,9 +544,6 @@
   },
   "ruleDeleted": {
     "message": "Rule deleted"
-  },
-  "shortcut": {
-    "message": "Shortcut to summarize"
   },
   "copyOldPrompts": {
     "message": "Copy prompts from the old version"
@@ -607,5 +568,32 @@
   },
   "menusNote": {
     "message": "Chapters and transcript open in Ebutia."
+  },
+  "dontShowAgain": {
+    "message": "Don’t show again"
+  },
+  "overviewNote": {
+    "message": "This is the quick summary made from the thumbnail."
+  },
+  "summarizeWithTimes": {
+    "message": "Get the full summary with times"
+  },
+  "skipMusic": {
+    "message": "Skip music videos"
+  },
+  "skipMusicNote": {
+    "message": "Ebutia stays closed on them until you open it"
+  },
+  "allowTitle": {
+    "message": "Let Ebutia write in $1?"
+  },
+  "allowText": {
+    "message": "Ebutia asks once for $1 only, so it can place the video’s text and your conversation there. It does nothing on that site unless you start it."
+  },
+  "allow": {
+    "message": "Allow"
+  },
+  "notNow": {
+    "message": "Not now"
   }
 }

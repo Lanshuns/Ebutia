@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { getCurrentLocale, LOCALES, setLocale, t, type Locale } from '../lib/i18n';
 import { languageChoices } from '../lib/languages';
 import type { ShownSetting } from '../lib/openNext';
@@ -20,12 +19,6 @@ interface SettingsPageProps {
   onOpenNews: () => void;
   onBack: () => void;
   shownSetting?: ShownSetting;
-}
-
-function ShortcutRow() {
-  const [shortcut, setShortcut] = useState<string>();
-  useEffect(() => { void chrome.commands.getAll().then(commands => setShortcut(commands.find(({ name }) => name === 'summarize-current')?.shortcut)); }, []);
-  return shortcut ? <div className="row"><span>{t('shortcut')}</span><kbd dir="ltr">{shortcut}</kbd></div> : null;
 }
 
 export default function SettingsPage({ settings, onChange, theme, onThemeChange, onLocaleChange, onOpenRules, onOpenNews, onBack, shownSetting }: SettingsPageProps) {
@@ -58,13 +51,13 @@ export default function SettingsPage({ settings, onChange, theme, onThemeChange,
           <button type="button" className="row" onClick={onOpenRules}><span>{t('channelRules')}</span><span className="value">{settings.rules.length || t('add')}</span></button>
         </Group>
         <Group title={t('onYouTube')}>
+          <SelectRow isHighlighted={shownSetting === 'sidePanel'} label={t('sidePanel')} value={settings.sidePanel} choices={panels} onChange={sidePanel => onChange({ sidePanel })} />
           <SwitchRow label={t('thumbnailButton')} checked={settings.thumbnailButton} onChange={thumbnailButton => onChange({ thumbnailButton })} />
           <SwitchRow label={t('playerButton')} checked={settings.playerButton} onChange={playerButton => onChange({ playerButton })} />
           <SwitchRow label={t('railButton')} note={t('railButtonNote')} checked={settings.railButton} onChange={railButton => onChange({ railButton })} />
-          <SelectRow isHighlighted={shownSetting === 'sidePanel'} label={t('sidePanel')} value={settings.sidePanel} choices={panels} onChange={sidePanel => onChange({ sidePanel })} />
           <SwitchRow label={t('hideVideos')} checked={settings.hideVideos} onChange={hideVideos => onChange({ hideVideos })} />
+          <SwitchRow label={t('skipMusic')} note={t('skipMusicNote')} checked={settings.skipMusic} onChange={skipMusic => onChange({ skipMusic })} />
           <SwitchRow isHighlighted={shownSetting === 'replaceMenus'} label={t('replaceMenus')} checked={settings.replaceMenus} onChange={replaceMenus => onChange({ replaceMenus })} />
-          <ShortcutRow />
         </Group>
         <Group title={t('appearance')}>
           <SelectRow label={t('interfaceLanguage')} value={getCurrentLocale()} choices={LOCALES.map(({ code, label }) => ({ value: code, label }))} onChange={code => void setLocale(code).then(() => onLocaleChange(code))} />

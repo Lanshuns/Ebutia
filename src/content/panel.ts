@@ -15,7 +15,7 @@ import { videoTime } from './player';
 import { ruleForm } from './ruleForm';
 import { applyPlace, loadPlace, makeMovable, resizeEdges, placeOf, savePlace, type Place } from './panelPlace';
 import { Session } from './session';
-import { column, isColumnShared } from './sidePanel';
+import { column, isColumnShared, showCommentsInstead } from './sidePanel';
 import { viewSummary, type PanelActions } from './summaryView';
 import { viewTranscript } from './transcriptView';
 import { isOpenVideo, loadTranscript, loadVideo } from './videoData';
@@ -80,7 +80,7 @@ export class Panel {
     this.menu.hidden = true;
     this.notice.hidden = true;
     this.notice.setAttribute('role', 'status');
-    const header = el('header', '', el('span', 'ebutia-badge', logo(26)), el('b', '', 'Ebutia'), this.dockButton, this.more, iconButton('close', t('close'), () => this.close()), this.menu);
+    const header = el('header', '', el('span', 'ebutia-badge', logo(26)), el('b', '', 'Ebutia'), this.dockButton, this.more, iconButton('close', t('close'), () => this.leave()), this.menu);
     const root = el('section', 'ebutia-panel', header, this.tabs, this.videoTitle, ...Object.values(this.notes), this.ratingNote, this.summaryPane, this.chaptersPane, this.transcriptPane, el('footer', '', this.jump, this.askForm, this.source), this.notice);
     root.dir = direction();
     root.setAttribute('aria-label', 'Ebutia');
@@ -177,6 +177,13 @@ export class Panel {
     this.tabs.hidden = !isOpenVideo(videoId);
     this.showTab(this.tabs.hidden ? 'summary' : tab);
     return session;
+  }
+
+  leave(): void {
+    const { videoId } = this;
+    const wasBeside = this.isOpen && !this.place && isWatchPage();
+    this.close();
+    if (wasBeside && videoId) showCommentsInstead(videoId);
   }
 
   close(): void {

@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: Settings = {
   railButton: true,
   sidePanel: 'ebutia',
   hideVideos: true,
+  skipMusic: true,
   replaceMenus: true,
   autoChapters: false,
   autoSummarize: false,
@@ -26,6 +27,7 @@ export const DEFAULT_SETTINGS: Settings = {
   textSize: 'medium',
   showContinue: true,
   showOptions: true,
+  showSwitched: true,
   saveToGemini: false,
 };
 

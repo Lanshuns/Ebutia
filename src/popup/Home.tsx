@@ -97,7 +97,7 @@ function NewsCard({ onOpen }: { onOpen: () => void }) {
   };
   return (
     <div className="strip">
-      <span>{t('ebutiaIsNew')}</span>
+      <span>{t('ebutiaUpdated', chrome.runtime.getManifest().version)}</span>
       <button type="button" className="link" onClick={() => answer(true)}>{t('whatsNew')}</button>
       <button type="button" className="link faint" onClick={() => answer(false)}>{t('close')}</button>
     </div>
