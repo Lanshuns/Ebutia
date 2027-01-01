@@ -5,8 +5,8 @@
 <h1 align="center">Ebutia</h1>
 
 <p align="center">
-  Everything about a <b>YouTube</b> video, in one place.<br>
-  Summary, chapters, transcript and answers, beside the video or before you open it.
+  <b>Know what a YouTube video says before you open it.</b><br>
+  Summary, chapters, transcript and answers in one panel, with no account and no API key.
 </p>
 
 <p align="center">

@@ -8,7 +8,7 @@
     "node": ">=22.18"
   },
   "type": "module",
-  "description": "Instant AI summaries for any YouTube video, right on the page.",
+  "description": "Know what a YouTube video says before you open it.",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
