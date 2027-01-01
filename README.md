@@ -31,12 +31,6 @@ It is free, needs no account and no API key, and works in Chrome and Firefox, in
 
 ## What you can do
 
-<p align="center">
-  <img src="assets/listing/screenshot-1-thumbnail.png" alt="A video summarized from its thumbnail" width="32%">
-  <img src="assets/listing/screenshot-4-one-place.png" alt="Summary, chapters and transcript in one panel" width="32%">
-  <img src="assets/listing/screenshot-3-ask.png" alt="A question about the video, answered in the panel" width="32%">
-</p>
-
 - **Decide before you watch:** a short overview from any thumbnail, on the home feed, in search or on a channel page
 - **Read instead of scrubbing:** every point in the summary has its minute, and pressing it jumps there
 - **Ask the video:** follow-up questions in the language you ask in, or what viewers say in the comments
