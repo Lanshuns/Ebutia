@@ -68,7 +68,7 @@ Every [release](https://github.com/Lanshuns/ebutia/releases) on GitHub includes 
 A build loaded this way doesn't update itself, so check Releases for new versions.
 
 **Firefox**
-1. Download `firefox-vX.Y.Z.xpi` from the release, it's signed by Mozilla
+1. Download the [latest signed file](https://addons.mozilla.org/firefox/downloads/latest/ebutia/latest.xpi) from Mozilla
 2. Open `about:addons`, click the gear icon and choose **Install Add-on From File...**
 3. Pick the downloaded file
 
