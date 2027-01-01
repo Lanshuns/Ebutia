@@ -1,0 +1,611 @@
+{
+  "commandSummarize": {
+    "message": "لخّص الفيديو الحالي"
+  },
+  "extName": {
+    "message": "Ebutia - تلخيص فيديوهات يوتيوب"
+  },
+  "extDesc": {
+    "message": "لخّص أي فيديو يوتيوب من غير ما تفتحه: الملخص بيظهر على الصفحة نفسها، ومعاه أسئلة متابعة بلغتك. من غير حساب ولا مفاتيح API."
+  },
+  "summarize": {
+    "message": "لخّص"
+  },
+  "summarizeWithEbutia": {
+    "message": "لخّص بـ Ebutia"
+  },
+  "summary": {
+    "message": "الملخص"
+  },
+  "chapters": {
+    "message": "الفصول"
+  },
+  "more": {
+    "message": "المزيد"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "back": {
+    "message": "رجوع"
+  },
+  "ask": {
+    "message": "اسأل"
+  },
+  "askPlaceholder": {
+    "message": "اسأل عن هذا الفيديو"
+  },
+  "readyTitle": {
+    "message": "خُذ خلاصة هذا الفيديو"
+  },
+  "videoLength": {
+    "message": "مدته $1"
+  },
+  "readingTime": {
+    "message": "$1 دقيقة للقراءة بدل $2 مشاهدة"
+  },
+  "dock": {
+    "message": "أعِدها بجانب الفيديو"
+  },
+  "stage_youtube_reading": {
+    "message": "فتح الفيديو"
+  },
+  "stage_youtube_writing": {
+    "message": "يكتب YouTube AI الإجابة"
+  },
+  "stage_gemini_reading": {
+    "message": "قراءة الفيديو"
+  },
+  "stage_gemini_sending": {
+    "message": "الإرسال إلى Gemini"
+  },
+  "stage_gemini_writing": {
+    "message": "يكتب Gemini الإجابة"
+  },
+  "working": {
+    "message": "جارٍ قراءة الفيديو والكتابة…"
+  },
+  "askViewers": {
+    "message": "ماذا يقول المشاهدون؟"
+  },
+  "askFailed": {
+    "message": "لم تصل إجابة هذه المرة."
+  },
+  "tryAgain": {
+    "message": "حاول مرة أخرى"
+  },
+  "problem_signedOut": {
+    "message": "لم تسجّل الدخول إلى يوتيوب"
+  },
+  "problem_unavailable": {
+    "message": "لا يتوفر ملخص من يوتيوب هنا"
+  },
+  "problem_failed": {
+    "message": "لم يُجب يوتيوب"
+  },
+  "problem_noText": {
+    "message": "لا يوجد نص في هذا الفيديو لتلخيصه"
+  },
+  "problem_busy": {
+    "message": "يحتاجك Gemini لحظة"
+  },
+  "busyNote": {
+    "message": "أكمل هذا الملخص في نافذة صغيرة. إن طلبت Google شيئًا هناك فأجب، ثم تعود الملخصات التالية للعمل في الخلفية."
+  },
+  "saveToGemini": {
+    "message": "الحفظ في محادثاتي على Gemini"
+  },
+  "saveToGeminiNote": {
+    "message": "عند الإيقاف، يستخدم Ebutia محادثة مؤقتة إن كنت مسجّل الدخول إلى Gemini."
+  },
+  "transcript": {
+    "message": "النص"
+  },
+  "transcriptNone": {
+    "message": "لا يوجد نص لهذا الفيديو."
+  },
+  "searchTranscript": {
+    "message": "ابحث في النص"
+  },
+  "syncToVideo": {
+    "message": "تابع مع الفيديو"
+  },
+  "goToEnd": {
+    "message": "انتقل إلى النهاية"
+  },
+  "problem_connection": {
+    "message": "انقطع اتصالك بالإنترنت"
+  },
+  "slowNote": {
+    "message": "يستغرق الأمر وقتًا أطول من المعتاد."
+  },
+  "defaultNote": {
+    "message": "يفتح Ebutia بجانب كل فيديو."
+  },
+  "changeDefault": {
+    "message": "تغيير"
+  },
+  "showGemini": {
+    "message": "أظهر Gemini"
+  },
+  "problem_other": {
+    "message": "لم ينجح ذلك"
+  },
+  "geminiNote": {
+    "message": "‏Gemini مجاني ولا يحتاج حسابًا. يُرسَل نص الفيديو إلى Gemini."
+  },
+  "summarizeWithGemini": {
+    "message": "لخّص بـ Gemini"
+  },
+  "viewersSay": {
+    "message": "رأي المشاهدين"
+  },
+  "continueChatWith": {
+    "message": "أكمل المحادثة مع"
+  },
+  "continueWithName": {
+    "message": "أكمل مع $1"
+  },
+  "everyTime": {
+    "message": "افعل هذا كل مرة"
+  },
+  "chaptersNone": {
+    "message": "لا توجد فصول في هذا الفيديو"
+  },
+  "chapters_youtube": {
+    "message": "تعذّر على يوتيوب إنشاء الفصول"
+  },
+  "chapters_chatbot": {
+    "message": "تعذّر على Gemini إنشاء الفصول"
+  },
+  "makeChapters": {
+    "message": "أنشئها بـ YouTube AI"
+  },
+  "makeChaptersWithGemini": {
+    "message": "أنشئها بـ Gemini"
+  },
+  "chaptersMade": {
+    "message": "فصول من إنشاء Ebutia"
+  },
+  "summarizeWith": {
+    "message": "التلخيص بـ"
+  },
+  "ruleForChannel": {
+    "message": "قاعدة لهذه القناة"
+  },
+  "ruleFor": {
+    "message": "قاعدة لقناة $1"
+  },
+  "ruleNote": {
+    "message": "تُطبَّق على كل فيديوهات القناة."
+  },
+  "rulePrompt": {
+    "message": "طريقة التلخيص"
+  },
+  "rulePromptExample": {
+    "message": "مثال: اذكر الأدوات المذكورة وأسعارها"
+  },
+  "language": {
+    "message": "لغة الملخص"
+  },
+  "languageUnchanged": {
+    "message": "كالمعتاد"
+  },
+  "languageOfVideo": {
+    "message": "لغة الفيديو"
+  },
+  "languageOfYouTube": {
+    "message": "لغة يوتيوب"
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "deleteRule": {
+    "message": "حذف القاعدة"
+  },
+  "ruleSaved": {
+    "message": "حُفظت القاعدة. أعد التلخيص لتطبيقها."
+  },
+  "copySummary": {
+    "message": "نسخ الملخص"
+  },
+  "copyTranscript": {
+    "message": "نسخ نص الفيديو"
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "noTranscript": {
+    "message": "لا يوجد نص لهذا الفيديو"
+  },
+  "summarizeAgain": {
+    "message": "لخّص مرة أخرى"
+  },
+  "markWatched": {
+    "message": "وضع علامة «شوهد»"
+  },
+  "markedWatched": {
+    "message": "وُضعت علامة «شوهد»"
+  },
+  "somethingFailed": {
+    "message": "لم ينجح ذلك. حاول مرة أخرى."
+  },
+  "updated": {
+    "message": "تم تحديث Ebutia. حدّث الصفحة لاستخدامه."
+  },
+  "refresh": {
+    "message": "تحديث"
+  },
+  "requestFromEbutia": {
+    "message": "طلب Ebutia: اضغط للإظهار أو الإخفاء"
+  },
+  "permissionTitle": {
+    "message": "اسمح لـ Ebutia بالعمل على يوتيوب"
+  },
+  "permissionText": {
+    "message": "يسألك فايرفوكس مرة واحدة. بدون الإذن لن يظهر Ebutia بجانب الفيديو."
+  },
+  "permissionButton": {
+    "message": "اسمح"
+  },
+  "ratingText": {
+    "message": "هل Ebutia مفيد؟"
+  },
+  "rate": {
+    "message": "قيّمه"
+  },
+  "noThanks": {
+    "message": "لا شكرًا"
+  },
+  "minutes": {
+    "message": "$1 دقيقة"
+  },
+  "hoursMinutes": {
+    "message": "$1 س $2 د"
+  },
+  "timeSaved": {
+    "message": "من الفيديو لخّصتها"
+  },
+  "stat_summaries": {
+    "message": "ملخصات"
+  },
+  "stat_questions": {
+    "message": "أسئلة"
+  },
+  "stat_watched": {
+    "message": "عليها «شوهد»"
+  },
+  "turnOn": {
+    "message": "شغّل Ebutia"
+  },
+  "turnOff": {
+    "message": "أوقف Ebutia"
+  },
+  "isOff": {
+    "message": "‏Ebutia متوقف"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "searchSummaries": {
+    "message": "ابحث في ملخصاتك"
+  },
+  "noSummaries": {
+    "message": "ستظهر ملخصاتك هنا."
+  },
+  "nothingFound": {
+    "message": "لا توجد نتائج."
+  },
+  "showMore": {
+    "message": "عرض المزيد"
+  },
+  "pin": {
+    "message": "أضف نجمة"
+  },
+  "unpin": {
+    "message": "أزل النجمة"
+  },
+  "deleteSummary": {
+    "message": "حذف"
+  },
+  "openVideo": {
+    "message": "افتح الفيديو"
+  },
+  "openIn": {
+    "message": "افتح في $1"
+  },
+  "channelRules": {
+    "message": "قواعد القنوات"
+  },
+  "newRule": {
+    "message": "قاعدة جديدة"
+  },
+  "channel": {
+    "message": "القناة"
+  },
+  "channelExample": {
+    "message": "‏@المعرّف أو رابط القناة"
+  },
+  "ruleExists": {
+    "message": "لهذه القناة قاعدة بالفعل."
+  },
+  "summaries": {
+    "message": "الملخصات"
+  },
+  "add": {
+    "message": "أضف"
+  },
+  "onYouTube": {
+    "message": "على يوتيوب"
+  },
+  "thumbnailButton": {
+    "message": "زر على الصور المصغرة"
+  },
+  "sidePanel": {
+    "message": "اللوحة الجانبية تبدأ بـ"
+  },
+  "panelVideos": {
+    "message": "الفيديوهات (افتراضي)"
+  },
+  "panelComments": {
+    "message": "التعليقات"
+  },
+  "panelDescription": {
+    "message": "الوصف"
+  },
+  "autoChapters": {
+    "message": "إنشاء الفصول الناقصة تلقائيًا"
+  },
+  "appearance": {
+    "message": "المظهر"
+  },
+  "summarizedBy": {
+    "message": "لخّصه $1"
+  },
+  "advanced": {
+    "message": "متقدم"
+  },
+  "customPrompt": {
+    "message": "طلب مخصص"
+  },
+  "customPromptExample": {
+    "message": "يُستخدم في كل ملخص بدلًا من طلب Ebutia"
+  },
+  "includeComments": {
+    "message": "أضف أبرز التعليقات"
+  },
+  "includeCommentsNote": {
+    "message": "تنتهي ملخصات الروبوتات برأي المشاهدين."
+  },
+  "textSize": {
+    "message": "حجم النص"
+  },
+  "small": {
+    "message": "صغير"
+  },
+  "medium": {
+    "message": "متوسط"
+  },
+  "large": {
+    "message": "كبير"
+  },
+  "theme": {
+    "message": "السمة"
+  },
+  "themeSystem": {
+    "message": "تلقائي"
+  },
+  "themeLight": {
+    "message": "فاتح"
+  },
+  "themeDark": {
+    "message": "داكن"
+  },
+  "interfaceLanguage": {
+    "message": "لغة Ebutia"
+  },
+  "diagnostics": {
+    "message": "اجمع تقارير الأخطاء"
+  },
+  "diagnosticsNote": {
+    "message": "تبقى على جهازك حتى ترسلها."
+  },
+  "sendReport": {
+    "message": "أرسل التقرير"
+  },
+  "reportNote": {
+    "message": "هذا كل ما سيُرسل إلى ebutia.com، مع إصدار Ebutia ولغته:"
+  },
+  "reportSent": {
+    "message": "أُرسل التقرير. شكرًا لك."
+  },
+  "reportFailed": {
+    "message": "تعذّر إرسال التقرير."
+  },
+  "exportSummaries": {
+    "message": "تصدير الملخصات"
+  },
+  "clearAll": {
+    "message": "مسح كل البيانات"
+  },
+  "clearAllConfirm": {
+    "message": "حذف كل الملخصات والقواعد والإعدادات؟ اضغط مرة أخرى"
+  },
+  "privacy": {
+    "message": "الخصوصية"
+  },
+  "terms": {
+    "message": "الشروط"
+  },
+  "contact": {
+    "message": "تواصل"
+  },
+  "railButton": {
+    "message": "زر في الشريط الجانبي"
+  },
+  "panelVideosHint": {
+    "message": "ما يعرضه يوتيوب افتراضيًا"
+  },
+  "switchedToGemini": {
+    "message": "‏YouTube AI غير متاح لهذا الفيديو، لذا يتولى Gemini التلخيص."
+  },
+  "copyAnswer": {
+    "message": "نسخ الإجابة"
+  },
+  "autoSummarize": {
+    "message": "تلخيص الفيديوهات تلقائيًا"
+  },
+  "autoSummarizeNote": {
+    "message": "يمكنك تغيير هذا لاحقًا من الإعدادات."
+  },
+  "railButtonNote": {
+    "message": "في تصميم يوتيوب الجديد."
+  },
+  "startAfter": {
+    "message": "يبدأ بعد"
+  },
+  "rightAway": {
+    "message": "فورًا"
+  },
+  "oneSecond": {
+    "message": "ثانية واحدة"
+  },
+  "seconds": {
+    "message": "$1 ثوانٍ"
+  },
+  "startingSoon": {
+    "message": "سيبدأ التلخيص"
+  },
+  "notThisVideo": {
+    "message": "ليس هذا الفيديو"
+  },
+  "geminiBackup": {
+    "message": "استخدم Gemini عندما لا يتوفر YouTube AI"
+  },
+  "geminiRetry": {
+    "message": "لم يُجب Gemini، لذلك تسأله Ebutia مرة أخرى."
+  },
+  "transcriptLanguage": {
+    "message": "لغة النص"
+  },
+  "playerButton": {
+    "message": "زر في مشغّل الفيديو"
+  },
+  "moreOptions": {
+    "message": "خيارات أخرى"
+  },
+  "onlyStarred": {
+    "message": "المميّزة بنجمة فقط"
+  },
+  "lastDays": {
+    "message": "آخر $1 يومًا"
+  },
+  "thisWeek": {
+    "message": "$1 هذا الأسبوع"
+  },
+  "automatic": {
+    "message": "تلقائي"
+  },
+  "originalLanguage": {
+    "message": "$1 (الأصلية)"
+  },
+  "problem_noAnswer": {
+    "message": "لم يُجب Gemini"
+  },
+  "ruleOn": {
+    "message": "قاعدة القناة مفعّلة"
+  },
+  "chaptersStarting": {
+    "message": "جارٍ إنشاؤها الآن…"
+  },
+  "chapters_stage_reading": {
+    "message": "قراءة الفيديو"
+  },
+  "chapters_stage_sending": {
+    "message": "إرسال الفيديو إلى Gemini"
+  },
+  "chapters_stage_writing": {
+    "message": "إنشاء الفصول"
+  },
+  "whatsNew": {
+    "message": "الجديد"
+  },
+  "ebutiaIsNew": {
+    "message": "وصل الإصدار الثالث من Ebutia."
+  },
+  "news_panel": {
+    "message": "لوحة واحدة بجانب الفيديو"
+  },
+  "news_panel_text": {
+    "message": "الملخص والفصول والنص وأسئلتك في مكان واحد. اسحب حافتها لتغيير حجمها."
+  },
+  "news_gemini": {
+    "message": "Gemini دون علامة تبويب جديدة"
+  },
+  "news_gemini_text": {
+    "message": "يعمل في الخلفية دون حساب، ويظهر الرد بجانب الفيديو."
+  },
+  "news_chapters": {
+    "message": "فصول لأي فيديو"
+  },
+  "news_chapters_text": {
+    "message": "إن لم يكن للفيديو فصول، ينشئها Ebutia لك."
+  },
+  "news_transcript": {
+    "message": "نص يمكن البحث فيه"
+  },
+  "news_transcript_text": {
+    "message": "ابحث فيما قيل، واضغط أي سطر للانتقال إليه."
+  },
+  "news_questions": {
+    "message": "اسأل بلغتك"
+  },
+  "news_questions_text": {
+    "message": "يأتيك الرد بلغة سؤالك."
+  },
+  "news_popup": {
+    "message": "إعدادات أقل"
+  },
+  "news_popup_text": {
+    "message": "ملخصاتك وقواعدك واختياراتك كما هي."
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "summaryDeleted": {
+    "message": "حُذف الملخص"
+  },
+  "ruleDeleted": {
+    "message": "حُذفت القاعدة"
+  },
+  "shortcut": {
+    "message": "اختصار التلخيص"
+  },
+  "copyOldPrompts": {
+    "message": "نسخ تعليمات الإصدار السابق"
+  },
+  "clearSummaries": {
+    "message": "مسح الملخصات"
+  },
+  "clearSummariesConfirm": {
+    "message": "حذف كل الملخصات؟ اضغط مرة أخرى"
+  },
+  "summariesCleared": {
+    "message": "مُسحت الملخصات"
+  },
+  "hideVideos": {
+    "message": "إخفاء الفيديوهات أسفل Ebutia"
+  },
+  "replaceMenus": {
+    "message": "فتح الفصول والنص في Ebutia"
+  },
+  "waitingTurn": {
+    "message": "يجري تلخيص فيديو آخر. هذا الفيديو ينتظر دوره."
+  },
+  "menusNote": {
+    "message": "تُفتح الفصول والنص في Ebutia."
+  }
+}

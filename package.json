@@ -1,0 +1,39 @@
+{
+  "name": "ebutia",
+  "version": "3.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "repository": "github:Lanshuns/ebutia",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "description": "Instant AI summaries for any YouTube video, right on the page.",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^18.15.0",
+    "@types/react": "^18.0.28",
+    "@types/react-dom": "^18.0.11",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.2"
+  },
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "dev:firefox": "vite build --watch --mode firefox",
+    "test": "node --test 'tests/*.test.ts'",
+    "prebuild": "node scripts/update-version.js",
+    "build": "tsc && vite build && node scripts/build-content.js --browser=chrome",
+    "prebuild:firefox": "node scripts/update-version.js",
+    "build:firefox": "tsc && vite build --mode firefox && node scripts/build-content.js --browser=firefox",
+    "build:all": "npm run build && npm run build:firefox",
+    "package:chrome": "npm run build && node scripts/package.js chrome",
+    "package:firefox": "npm run build:firefox && node scripts/package.js firefox",
+    "package:source": "node scripts/package.js source",
+    "package": "npm run package:chrome && npm run package:firefox && npm run package:source"
+  }
+}

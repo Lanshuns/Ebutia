@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit --noUnusedLocals --noUnusedParameters -p .
+      - run: npm test
+      - run: npm run build:all
+      - run: node -e "const e=Object.keys(require('./_locales/en/messages.json')),a=Object.keys(require('./_locales/ar/messages.json'));const d=[...e.filter(k=>!a.includes(k)),...a.filter(k=>!e.includes(k))];if(d.length){console.error('locale keys out of parity:',d);process.exit(1)}"

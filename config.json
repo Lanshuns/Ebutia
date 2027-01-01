@@ -1,0 +1,132 @@
+{
+  "chatbots": {
+    "gemini": {
+      "name": "Gemini",
+      "baseUrl": "https://gemini.google.com/app",
+      "hosts": [
+        "gemini.google.com"
+      ],
+      "chatPath": "^/app/[0-9a-f]+",
+      "input": [
+        "form div[role=\"textbox\"][contenteditable=\"true\"]",
+        "div[role=\"textbox\"][contenteditable=\"true\"]"
+      ],
+      "sendButton": [
+        ".send-button.submit button",
+        "button[data-test-id=\"send-button\"]",
+        "button[aria-label=\"Send message\"]"
+      ],
+      "transcriptLimit": 26000,
+      "answer": "message-content, [data-model-response-turn-id]",
+      "answerSkips": [
+        "response-element:not(:has(link-block))",
+        "hallucination-disclaimer",
+        "[data-stream-block*=\"Image\"]"
+      ],
+      "answerDone": "[data-turn-status=\"settled\"]",
+      "account": "a[href*=\"SignOutOptions\"]",
+      "privateChat": {
+        "button": "[data-test-id=\"temp-chat-button\"]",
+        "on": "[data-test-id=\"temp-chat-button\"][aria-pressed=\"true\"], [data-test-id=\"temporary-chat-zero-state\"]",
+        "newChat": "[data-test-id=\"new-chat-button\"], a[href=\"/app\"]"
+      }
+    },
+    "chatgpt": {
+      "name": "ChatGPT",
+      "baseUrl": "https://chatgpt.com/",
+      "hosts": [
+        "chatgpt.com"
+      ],
+      "input": [
+        "#prompt-textarea",
+        "#mobile-composer-prompt",
+        "textarea[aria-label=\"Chat with ChatGPT\"]"
+      ],
+      "sendButton": [
+        "button[data-testid=\"send-button\"]",
+        "#composer-submit-button",
+        "button[aria-label=\"Send message\"]"
+      ]
+    },
+    "grok": {
+      "name": "Grok",
+      "baseUrl": "https://grok.com/",
+      "hosts": [
+        "grok.com"
+      ],
+      "input": [
+        "div.tiptap.ProseMirror",
+        "textarea[aria-label=\"Ask Grok anything\"]"
+      ],
+      "sendButton": [
+        "button[data-testid=\"chat-submit\"]",
+        "button[type=\"submit\"][aria-label=\"Submit\"]"
+      ]
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "baseUrl": "https://www.perplexity.ai/search",
+      "hosts": [
+        "perplexity.ai"
+      ],
+      "input": [
+        "#ask-input",
+        "div[contenteditable=\"true\"]"
+      ],
+      "sendButton": [
+        "button[aria-label*=\"Submit\"]"
+      ]
+    },
+    "mistral": {
+      "name": "Mistral",
+      "baseUrl": "https://chat.mistral.ai/chat",
+      "hosts": [
+        "chat.mistral.ai"
+      ],
+      "input": [
+        "div.ProseMirror[contenteditable=\"true\"]"
+      ],
+      "sendButton": [
+        "button[type=\"submit\"][aria-label=\"Send question\"]",
+        "button[aria-label=\"Send\"]"
+      ]
+    },
+    "claude": {
+      "name": "Claude",
+      "baseUrl": "https://claude.ai/new",
+      "hosts": [
+        "claude.ai"
+      ],
+      "input": [
+        "div.ProseMirror[contenteditable=\"true\"]",
+        "div[contenteditable=\"true\"]"
+      ],
+      "sendButton": [
+        "button[data-testid=\"chat-input-send\"]",
+        "button[aria-label=\"Send message\"]",
+        "button[aria-label=\"Send Message\"]"
+      ]
+    }
+  },
+  "youtube": {
+    "hover": {
+      "videoSelectors": "ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-compact-video-renderer, ytd-playlist-video-renderer, ytd-reel-item-renderer, ytd-playlist-panel-video-renderer, yt-lockup-view-model",
+      "thumbnailSelectors": "ytd-thumbnail, #thumbnail, a#thumbnail, yt-thumbnail-view-model, .yt-lockup-view-model__content-image, .ytLockupViewModelContentImage",
+      "thumbnailLinkSelectors": "a#thumbnail, a.yt-lockup-view-model__content-image, a.ytLockupViewModelContentImage",
+      "overlaySelectors": "ytd-video-preview, .html5-video-player, #movie_player, .ytp-preview, .ytd-moving-thumbnail-renderer",
+      "endpointSelector": "a#wc-endpoint"
+    },
+    "title": "h1.ytd-watch-metadata yt-formatted-string",
+    "transcript": {
+      "openButton": [
+        "ytd-video-description-transcript-section-renderer button[aria-label*=\"transcript\" i]",
+        "ytd-video-description-transcript-section-renderer button"
+      ],
+      "panel": "ytd-engagement-panel-section-list-renderer[target-id=\"engagement-panel-searchable-transcript\"]",
+      "segments": "transcript-segment-view-model, ytd-transcript-segment-renderer",
+      "segmentTimestamp": ".ytwTranscriptSegmentViewModelTimestamp, .segment-timestamp",
+      "segmentText": "span.yt-core-attributed-string, .segment-text",
+      "closeButton": "ytd-engagement-panel-section-list-renderer[visibility=\"ENGAGEMENT_PANEL_VISIBILITY_EXPANDED\"] #visibility-button button"
+    }
+  }
+}

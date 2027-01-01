@@ -1,0 +1,611 @@
+{
+  "commandSummarize": {
+    "message": "Summarize the current video"
+  },
+  "extName": {
+    "message": "Ebutia - AI YouTube Summarizer"
+  },
+  "extDesc": {
+    "message": "Instant AI summaries for any YouTube video, right on the page. Ask follow-up questions and get answers in your language."
+  },
+  "summarize": {
+    "message": "Summarize"
+  },
+  "summarizeWithEbutia": {
+    "message": "Summarize with Ebutia"
+  },
+  "summary": {
+    "message": "Summary"
+  },
+  "chapters": {
+    "message": "Chapters"
+  },
+  "more": {
+    "message": "More"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "ask": {
+    "message": "Ask"
+  },
+  "askPlaceholder": {
+    "message": "Ask about this video"
+  },
+  "readyTitle": {
+    "message": "Get the point of this video"
+  },
+  "videoLength": {
+    "message": "$1 long"
+  },
+  "readingTime": {
+    "message": "$1 min to read, $2 to watch"
+  },
+  "dock": {
+    "message": "Put back beside the video"
+  },
+  "stage_youtube_reading": {
+    "message": "Opening the video"
+  },
+  "stage_youtube_writing": {
+    "message": "YouTube AI is writing"
+  },
+  "stage_gemini_reading": {
+    "message": "Reading the video"
+  },
+  "stage_gemini_sending": {
+    "message": "Sending to Gemini"
+  },
+  "stage_gemini_writing": {
+    "message": "Gemini is writing"
+  },
+  "working": {
+    "message": "Reading the video and writing…"
+  },
+  "askViewers": {
+    "message": "What do viewers say?"
+  },
+  "askFailed": {
+    "message": "No answer this time."
+  },
+  "tryAgain": {
+    "message": "Try again"
+  },
+  "problem_signedOut": {
+    "message": "You’re not signed in to YouTube"
+  },
+  "problem_unavailable": {
+    "message": "YouTube has no summary here"
+  },
+  "problem_failed": {
+    "message": "YouTube didn’t answer"
+  },
+  "problem_noText": {
+    "message": "This video has no text to summarize"
+  },
+  "problem_busy": {
+    "message": "Gemini needs you for a moment"
+  },
+  "busyNote": {
+    "message": "Finish this one in a small window. If Google asks you something there, answer it, and the next summaries run in the background again."
+  },
+  "saveToGemini": {
+    "message": "Save to my Gemini chats"
+  },
+  "saveToGeminiNote": {
+    "message": "When off, Ebutia uses a temporary chat if you’re signed in to Gemini."
+  },
+  "transcript": {
+    "message": "Transcript"
+  },
+  "transcriptNone": {
+    "message": "This video has no transcript."
+  },
+  "searchTranscript": {
+    "message": "Search the transcript"
+  },
+  "syncToVideo": {
+    "message": "Sync to video"
+  },
+  "goToEnd": {
+    "message": "Go to the end"
+  },
+  "problem_connection": {
+    "message": "Your connection dropped"
+  },
+  "slowNote": {
+    "message": "This is taking longer than usual."
+  },
+  "defaultNote": {
+    "message": "Ebutia opens beside every video."
+  },
+  "changeDefault": {
+    "message": "Change"
+  },
+  "showGemini": {
+    "message": "Show Gemini"
+  },
+  "problem_other": {
+    "message": "That didn’t work"
+  },
+  "geminiNote": {
+    "message": "Gemini is free and needs no account. The video’s text goes to Gemini."
+  },
+  "summarizeWithGemini": {
+    "message": "Summarize with Gemini"
+  },
+  "viewersSay": {
+    "message": "What viewers say"
+  },
+  "continueChatWith": {
+    "message": "Continue chat with"
+  },
+  "continueWithName": {
+    "message": "Continue with $1"
+  },
+  "everyTime": {
+    "message": "Do this every time"
+  },
+  "chaptersNone": {
+    "message": "This video has no chapters"
+  },
+  "chapters_youtube": {
+    "message": "YouTube couldn’t make chapters"
+  },
+  "chapters_chatbot": {
+    "message": "Gemini couldn’t make chapters"
+  },
+  "makeChapters": {
+    "message": "Generate with YouTube AI"
+  },
+  "makeChaptersWithGemini": {
+    "message": "Generate with Gemini"
+  },
+  "chaptersMade": {
+    "message": "Chapters made by Ebutia"
+  },
+  "summarizeWith": {
+    "message": "Summarize with"
+  },
+  "ruleForChannel": {
+    "message": "Rule for this channel"
+  },
+  "ruleFor": {
+    "message": "Rule for $1"
+  },
+  "ruleNote": {
+    "message": "Applies to every video from the channel."
+  },
+  "rulePrompt": {
+    "message": "How to summarize"
+  },
+  "rulePromptExample": {
+    "message": "For example: list the tools mentioned and their prices"
+  },
+  "language": {
+    "message": "Summary language"
+  },
+  "languageUnchanged": {
+    "message": "Same as usual"
+  },
+  "languageOfVideo": {
+    "message": "Same as the video"
+  },
+  "languageOfYouTube": {
+    "message": "Same as YouTube"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "deleteRule": {
+    "message": "Delete rule"
+  },
+  "ruleSaved": {
+    "message": "Rule saved. Summarize again to use it."
+  },
+  "copySummary": {
+    "message": "Copy summary"
+  },
+  "copyTranscript": {
+    "message": "Copy transcript"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "noTranscript": {
+    "message": "This video has no transcript"
+  },
+  "summarizeAgain": {
+    "message": "Summarize again"
+  },
+  "markWatched": {
+    "message": "Mark as watched"
+  },
+  "markedWatched": {
+    "message": "Marked as watched"
+  },
+  "somethingFailed": {
+    "message": "That didn’t work. Try again."
+  },
+  "updated": {
+    "message": "Ebutia was updated. Refresh the page to use it."
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "requestFromEbutia": {
+    "message": "Ebutia’s request: click to show or hide"
+  },
+  "permissionTitle": {
+    "message": "Allow Ebutia on YouTube"
+  },
+  "permissionText": {
+    "message": "Firefox asks you once. Without it, Ebutia can’t appear beside videos."
+  },
+  "permissionButton": {
+    "message": "Allow"
+  },
+  "ratingText": {
+    "message": "Is Ebutia useful?"
+  },
+  "rate": {
+    "message": "Rate it"
+  },
+  "noThanks": {
+    "message": "No thanks"
+  },
+  "minutes": {
+    "message": "$1 min"
+  },
+  "hoursMinutes": {
+    "message": "$1 h $2 min"
+  },
+  "timeSaved": {
+    "message": "of video summarized"
+  },
+  "stat_summaries": {
+    "message": "Summaries"
+  },
+  "stat_questions": {
+    "message": "Questions"
+  },
+  "stat_watched": {
+    "message": "Marked watched"
+  },
+  "turnOn": {
+    "message": "Turn Ebutia on"
+  },
+  "turnOff": {
+    "message": "Turn Ebutia off"
+  },
+  "isOff": {
+    "message": "Ebutia is off"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "searchSummaries": {
+    "message": "Search your summaries"
+  },
+  "noSummaries": {
+    "message": "Your summaries will appear here."
+  },
+  "nothingFound": {
+    "message": "Nothing found."
+  },
+  "showMore": {
+    "message": "Show more"
+  },
+  "pin": {
+    "message": "Add star"
+  },
+  "unpin": {
+    "message": "Remove star"
+  },
+  "deleteSummary": {
+    "message": "Delete"
+  },
+  "openVideo": {
+    "message": "Open the video"
+  },
+  "openIn": {
+    "message": "Open in $1"
+  },
+  "channelRules": {
+    "message": "Channel rules"
+  },
+  "newRule": {
+    "message": "New rule"
+  },
+  "channel": {
+    "message": "Channel"
+  },
+  "channelExample": {
+    "message": "@handle or channel link"
+  },
+  "ruleExists": {
+    "message": "This channel already has a rule."
+  },
+  "summaries": {
+    "message": "Summaries"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "onYouTube": {
+    "message": "On YouTube"
+  },
+  "thumbnailButton": {
+    "message": "Button on thumbnails"
+  },
+  "sidePanel": {
+    "message": "Side panel starts on"
+  },
+  "panelVideos": {
+    "message": "Videos (default)"
+  },
+  "panelComments": {
+    "message": "Comments"
+  },
+  "panelDescription": {
+    "message": "Description"
+  },
+  "autoChapters": {
+    "message": "Auto-generate missing chapters"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "summarizedBy": {
+    "message": "Summarized by $1"
+  },
+  "advanced": {
+    "message": "Advanced"
+  },
+  "customPrompt": {
+    "message": "Custom prompt"
+  },
+  "customPromptExample": {
+    "message": "Used for every summary instead of Ebutia’s own"
+  },
+  "includeComments": {
+    "message": "Include top comments"
+  },
+  "includeCommentsNote": {
+    "message": "Chatbot summaries end with what viewers think."
+  },
+  "textSize": {
+    "message": "Text size"
+  },
+  "small": {
+    "message": "Small"
+  },
+  "medium": {
+    "message": "Medium"
+  },
+  "large": {
+    "message": "Large"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "Automatic"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "interfaceLanguage": {
+    "message": "Ebutia’s language"
+  },
+  "diagnostics": {
+    "message": "Collect error reports"
+  },
+  "diagnosticsNote": {
+    "message": "Kept on this device until you send them."
+  },
+  "sendReport": {
+    "message": "Send report"
+  },
+  "reportNote": {
+    "message": "This is everything that will be sent to ebutia.com, with Ebutia’s version and language:"
+  },
+  "reportSent": {
+    "message": "Report sent. Thank you."
+  },
+  "reportFailed": {
+    "message": "Couldn’t send the report."
+  },
+  "exportSummaries": {
+    "message": "Export summaries"
+  },
+  "clearAll": {
+    "message": "Clear all data"
+  },
+  "clearAllConfirm": {
+    "message": "Delete all summaries, rules and settings? Press again"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "terms": {
+    "message": "Terms"
+  },
+  "contact": {
+    "message": "Contact"
+  },
+  "railButton": {
+    "message": "Button on side bar"
+  },
+  "panelVideosHint": {
+    "message": "What YouTube shows by default"
+  },
+  "switchedToGemini": {
+    "message": "YouTube AI isn’t available for this video, so Gemini is taking over."
+  },
+  "copyAnswer": {
+    "message": "Copy answer"
+  },
+  "autoSummarize": {
+    "message": "Auto-summarize videos"
+  },
+  "autoSummarizeNote": {
+    "message": "You can change this later in Settings."
+  },
+  "railButtonNote": {
+    "message": "In YouTube’s new layout."
+  },
+  "startAfter": {
+    "message": "Start after"
+  },
+  "rightAway": {
+    "message": "Right away"
+  },
+  "oneSecond": {
+    "message": "1 second"
+  },
+  "seconds": {
+    "message": "$1 seconds"
+  },
+  "startingSoon": {
+    "message": "Summary starting"
+  },
+  "notThisVideo": {
+    "message": "Not this video"
+  },
+  "geminiBackup": {
+    "message": "Use Gemini when YouTube AI isn’t available"
+  },
+  "geminiRetry": {
+    "message": "Gemini didn’t answer, so Ebutia is asking once more."
+  },
+  "transcriptLanguage": {
+    "message": "Transcript language"
+  },
+  "playerButton": {
+    "message": "Button in the player"
+  },
+  "moreOptions": {
+    "message": "More options"
+  },
+  "onlyStarred": {
+    "message": "Only starred"
+  },
+  "lastDays": {
+    "message": "Last $1 days"
+  },
+  "thisWeek": {
+    "message": "$1 this week"
+  },
+  "automatic": {
+    "message": "auto"
+  },
+  "originalLanguage": {
+    "message": "$1 (original)"
+  },
+  "problem_noAnswer": {
+    "message": "Gemini didn’t answer"
+  },
+  "ruleOn": {
+    "message": "Channel rule on"
+  },
+  "chaptersStarting": {
+    "message": "Generating them now…"
+  },
+  "chapters_stage_reading": {
+    "message": "Reading the video"
+  },
+  "chapters_stage_sending": {
+    "message": "Sending the video to Gemini"
+  },
+  "chapters_stage_writing": {
+    "message": "Generating chapters"
+  },
+  "whatsNew": {
+    "message": "What’s new"
+  },
+  "ebutiaIsNew": {
+    "message": "Ebutia 3 is here."
+  },
+  "news_panel": {
+    "message": "One panel beside the video"
+  },
+  "news_panel_text": {
+    "message": "The summary, chapters, transcript and your questions share one place. Drag its edge to resize it."
+  },
+  "news_gemini": {
+    "message": "Gemini without a new tab"
+  },
+  "news_gemini_text": {
+    "message": "It works in the background with no account, and the answer appears beside the video."
+  },
+  "news_chapters": {
+    "message": "Chapters for any video"
+  },
+  "news_chapters_text": {
+    "message": "When a video has none, Ebutia can generate them."
+  },
+  "news_transcript": {
+    "message": "Searchable transcript"
+  },
+  "news_transcript_text": {
+    "message": "Search what is said and press a line to jump to it."
+  },
+  "news_questions": {
+    "message": "Ask in your language"
+  },
+  "news_questions_text": {
+    "message": "The answer comes in the language of your question."
+  },
+  "news_popup": {
+    "message": "Fewer settings"
+  },
+  "news_popup_text": {
+    "message": "Your summaries, rules and choices are still here."
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "summaryDeleted": {
+    "message": "Summary deleted"
+  },
+  "ruleDeleted": {
+    "message": "Rule deleted"
+  },
+  "shortcut": {
+    "message": "Shortcut to summarize"
+  },
+  "copyOldPrompts": {
+    "message": "Copy prompts from the old version"
+  },
+  "clearSummaries": {
+    "message": "Clear summaries"
+  },
+  "clearSummariesConfirm": {
+    "message": "Delete all summaries? Press again"
+  },
+  "summariesCleared": {
+    "message": "Summaries cleared"
+  },
+  "hideVideos": {
+    "message": "Hide videos under Ebutia"
+  },
+  "replaceMenus": {
+    "message": "Open chapters and transcript in Ebutia"
+  },
+  "waitingTurn": {
+    "message": "Another video is being summarized. This one is waiting its turn."
+  },
+  "menusNote": {
+    "message": "Chapters and transcript open in Ebutia."
+  }
+}

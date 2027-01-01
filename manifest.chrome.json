@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "3.0.0",
+  "description": "__MSG_extDesc__",
+  "icons": {
+    "16": "public/icons/ebutia-16.png",
+    "48": "public/icons/ebutia-48.png",
+    "128": "public/icons/ebutia-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "public/icons/ebutia-16.png",
+      "48": "public/icons/ebutia-48.png",
+      "128": "public/icons/ebutia-128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting",
+    "declarativeNetRequestWithHostAccess",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.perplexity.ai/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://chat.mistral.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "css": [
+        "assets/content.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://www.perplexity.ai/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*"
+      ],
+      "js": [
+        "chatbotScript.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "public/icons/ebutia.png",
+        "public/icons/chatbots/*.png",
+        "_locales/*/messages.json"
+      ],
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.perplexity.ai/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://grok.com/*",
+        "https://chat.mistral.ai/*"
+      ]
+    }
+  ],
+  "commands": {
+    "summarize-current": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "__MSG_commandSummarize__"
+    }
+  },
+  "minimum_chrome_version": "116"
+}

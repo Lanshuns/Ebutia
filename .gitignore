@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist_chrome/
+dist_firefox/
+
+# Release artifacts
+releases/
+*.zip
+
+# Marketing media (large videos/screenshots; not part of the build)
+public/media/
+
+# Store card previews
+store-cards/
+
+# Local / machine-specific
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
